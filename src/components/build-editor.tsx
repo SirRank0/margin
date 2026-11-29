@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent, type MouseEvent } from "react";
 import { Copy, Search } from "lucide-react";
-import { abilityOrders } from "@/data/ability-orders";
+import { heroOrders, loadAbilityOrdersIndex, loadHeroBand, type AbilityOrdersIndex } from "@/lib/ability-orders-data";
 import { abilityCards } from "@/data/ability-cards";
 import { shopItems, type ShopItem, type ShopSlot } from "@/data/shop-items";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { ItemTip, money } from "@/components/item-tip";
-import { buildPath } from "@/lib/ability-path";
+import { ALL_RANKS, buildPath, type HeroOrders } from "@/lib/ability-path";
 import {
   decodeBase64,
   encodeBase64,
@@ -168,6 +168,8 @@ export function BuildEditor() {
   const [tip, setTip] = useState<Tip | null>(null);
   const fine = useFinePointer();
   const hideTimer = useRef(0);
+  const [orderIndex, setOrderIndex] = useState<AbilityOrdersIndex | null>(null);
+  const [orderHero, setOrderHero] = useState<HeroOrders | null | undefined>(undefined);
 
   useEffect(() => {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -225,6 +227,44 @@ export function BuildEditor() {
   }, []);
 
   useEffect(() => {
+    let live = true;
+    void loadAbilityOrdersIndex()
+      .then((data) => {
+        if (live) setOrderIndex(data);
+      })
+      .catch(() => {
+        if (live) setOrderIndex(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!orderIndex) {
+      setOrderHero(undefined);
+      return;
+    }
+    const entry = orderIndex.heroes.find((item) => item.id === heroId);
+    if (!entry) {
+      setOrderHero(null);
+      return;
+    }
+    let live = true;
+    setOrderHero(undefined);
+    void loadHeroBand(entry.id, ALL_RANKS)
+      .then((tree) => {
+        if (live) setOrderHero(heroOrders(entry, tree));
+      })
+      .catch(() => {
+        if (live) setOrderHero(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, [heroId, orderIndex]);
+
+  useEffect(() => {
     if (!tip || !tip.pinned) return;
     const pinned = tip;
     function onDoc(event: PointerEvent) {
@@ -243,18 +283,17 @@ export function BuildEditor() {
     return [...heroes, { id: heroId, name: `Hero ${heroId}`, released: true }];
   }, [heroes, heroId]);
   const hero = heroOptions.find((item) => item.id === heroId) ?? heroOptions[0];
-  const orderHero = abilityOrders.heroes.find((item) => item.id === hero?.id);
   const recommended = useMemo(() => (orderHero ? buildPath(orderHero).clicks : []), [orderHero]);
   const shownClicks = clicks.length > 0 ? clicks : recommended;
   const abilityById = useMemo(() => {
     const map = new Map<number, { name: string; icon?: string }>();
-    for (const entry of abilityOrders.heroes) {
+    for (const entry of orderIndex?.heroes ?? []) {
       for (const ability of entry.abilities) {
         map.set(ability.id, { name: ability.name, icon: abilityCards[ability.name]?.icon });
       }
     }
     return map;
-  }, []);
+  }, [orderIndex]);
   const active = categories.find((category) => category.key === activeKey) ?? categories[0];
   const taken = useMemo(() => new Set(categories.flatMap((category) => category.mods.map((mod) => mod.id))), [categories]);
   const listed = categories.reduce(
@@ -699,6 +738,7 @@ export function BuildEditor() {
               <AbilityStrip
                 clicks={shownClicks}
                 imported={clicks.length > 0}
+                loading={clicks.length === 0 && orderHero === undefined}
                 abilityById={abilityById}
               />
             </div>
@@ -1070,12 +1110,15 @@ function ItemArt({ item }: { item: ShopItem }) {
 function AbilityStrip({
   clicks,
   imported,
+  loading,
   abilityById,
 }: {
   clicks: SkillClick[];
   imported: boolean;
+  loading?: boolean;
   abilityById: Map<number, { name: string; icon?: string }>;
 }) {
+  if (loading) return <p className="text-sm text-muted">Loading the recommended ability order.</p>;
   if (clicks.length === 0) return null;
   return (
     <div className="shop-well rounded-card p-3">

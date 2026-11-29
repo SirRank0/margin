@@ -9,9 +9,9 @@ import {
   retargetBuild,
   type BuildInfo,
 } from "@/lib/deadlock/build-codec";
-import { abilityOrders } from "@/data/ability-orders";
+import { heroOrders, loadAbilityOrdersIndex, loadHeroBand } from "@/lib/ability-orders-data";
 import { HeroPortrait } from "@/components/hero-portrait";
-import { buildPath } from "@/lib/ability-path";
+import { ALL_RANKS, buildPath } from "@/lib/ability-path";
 import { HEROES, heroLabel, type Hero } from "@/lib/deadlock/heroes";
 import { compareHeroNames, heroSearchRank } from "@/lib/hero-order";
 import { compressBuild, decompressBuild } from "@/lib/deadlock/zstd";
@@ -119,17 +119,28 @@ export function BuildCourier() {
     try {
       const trimmed = name.trim();
       const rename = trimmed !== ready.info.name ? trimmed : undefined;
-      const hero = abilityOrders.heroes.find((entry) => entry.id === target);
-      const clicks = hero ? buildPath(hero).clicks : null;
+      let clicks = null;
+      let orderError: string | null = null;
+      try {
+        const index = await loadAbilityOrdersIndex();
+        const entry = index.heroes.find((item) => item.id === target);
+        if (entry) {
+          const tree = await loadHeroBand(entry.id, ALL_RANKS);
+          clicks = buildPath(heroOrders(entry, tree)).clicks;
+        }
+      } catch {
+        orderError = "Couldn't load the ability order for that hero. Items were still copied.";
+      }
       const retargeted = retargetBuild(ready.decoded, target, rename);
       const withOrder = clicks ? applySkillOrder(retargeted, clicks) : retargeted;
       const code = encodeBase64(await compressBuild(withOrder));
       setOutput(code);
+      if (orderError) setCopyError(orderError);
       try {
         await navigator.clipboard.writeText(code);
-        setCopied(true);
+        if (!orderError) setCopied(true);
       } catch {
-        setCopyError("Clipboard blocked. The code is in the box.");
+        setCopyError(orderError ?? "Clipboard blocked. The code is in the box.");
         requestAnimationFrame(() => {
           const area = document.getElementById("courier-output");
           if (area instanceof HTMLTextAreaElement) {
