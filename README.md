@@ -50,7 +50,7 @@ Open [http://localhost:8080](http://localhost:8080).
 
 ## Data
 
-Rates are rebuilt from the [Deadlock API](https://api.deadlock-api.com). The window is games since the latest balance patch when the median hero has at least 2,400 of them, and the API's last 30 days otherwise.
+Rates are rebuilt from the [Deadlock API](https://api.deadlock-api.com). The window is games since the latest big balance patch when the median hero has at least 2,400 of them, and the API's last 30 days otherwise. The daily update detects that patch from the API's patch feed, and falls back to a hardcoded date if the lookup fails.
 
 | File | Contents |
 | --- | --- |

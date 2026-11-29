@@ -20,7 +20,7 @@ const abilities: AbilityInfo[] = [
 
 const index: AbilityOrdersIndex = {
   fetchedAt: "2026-11-28T12:00:00Z",
-  window: "Since the November 4, 2026 patch",
+  window: "Since the November 26, 2026 patch",
   bands: [
     { band: "all", label: "All ranks" },
     { band: "high", label: "High" },
