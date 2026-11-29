@@ -42,9 +42,10 @@ from patch_window import resolve
 
 API = "https://api.deadlock-api.com"
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "src" / "data" / "ability-orders.ts"
-# Rank bands other than all ranks are written here, one JSON file per hero, and
-# fetched by the ability board when a band is picked.
+# Leftover path from when all-ranks data was a TypeScript literal. Removed after a write.
+LEGACY_TS = ROOT / "src" / "data" / "ability-orders.ts"
+# Rank bands, including all ranks, are written here, one JSON file per hero, plus
+# index.json for the hero list and data window. The board loads them on demand.
 BAND_DIR = ROOT / "public" / "ability-orders"
 # Coarse rank bands. A match's average badge is tier * 10 + subrank (1..6); the
 # tiers are the ones scripts/fetch-rank-slices.py uses (1 Initiate .. 11 Eternus).
@@ -295,10 +296,69 @@ def dump(value):
     return json.dumps(value, separators=(",", ":"))
 
 
+def parse_ts_literal(path):
+    """Read an old src/data/ability-orders.ts export and return the JSON payload."""
+    text = path.read_text()
+    start = text.index("= {") + 2
+    end = text.rindex("}") + 1
+    return json.loads(text[start:end])
+
+
+def write_index(heroes, fetched_at, window, bands=None):
+    index = {
+        "fetchedAt": fetched_at,
+        "bands": bands if bands is not None else [{"band": ident, "label": label} for ident, label, _ in BANDS],
+        "heroes": heroes,
+    }
+    if window:
+        index["window"] = window
+    path = BAND_DIR / "index.json"
+    BAND_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump(index))
+    return path
+
+
+def write_tree(hero_id, tree):
+    path = BAND_DIR / tree["band"] / f"{hero_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump(tree))
+    return path
+
+
+def remove_legacy_ts():
+    if LEGACY_TS.exists():
+        LEGACY_TS.unlink()
+        print("removed leftover", LEGACY_TS)
+
+
+def convert_from_ts(path):
+    """Write public JSON from a previously generated TypeScript literal, without fetching."""
+    payload = parse_ts_literal(path)
+    written = 0
+    heroes = []
+    for hero in payload["heroes"]:
+        heroes.append({key: hero[key] for key in ("id", "name", "wins", "matches", "abilities")})
+        for tree in hero.get("bands") or []:
+            written += write_tree(hero["id"], tree).stat().st_size
+    index_path = write_index(
+        heroes,
+        payload["fetchedAt"],
+        payload.get("window"),
+        payload.get("bands"),
+    )
+    written += index_path.stat().st_size
+    remove_legacy_ts()
+    print("wrote", index_path, "heroes", len(heroes), "json bytes", written)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw-dir", help="also save each hero's all-ranks API rows here (gzip JSON), for scripts/tune-prior.py")
+    parser.add_argument("--from-ts", metavar="PATH", help="convert an old src/data/ability-orders.ts literal to JSON and exit")
     args = parser.parse_args()
+    if args.from_ts:
+        convert_from_ts(Path(args.from_ts))
+        return
     heroes = get("/v1/assets/heroes")
     items = get("/v1/assets/items")
     names = {}
@@ -349,34 +409,20 @@ def main():
             "wins": everyone["wins"],
             "matches": everyone["matches"],
             "abilities": abilities,
-            "bands": [everyone],
         })
-        for tree, _ in bands[1:]:
-            path = BAND_DIR / tree["band"] / f"{hero['id']}.json"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(dump(tree))
-            band_bytes += path.stat().st_size
+        for tree, _ in bands:
+            band_bytes += write_tree(hero["id"], tree).stat().st_size
         nodes = sum(count_nodes(root) for root in everyone["spend"].values())
         share = coverage / everyone["matches"]
         sizes = " ".join(f"{tree['matches']:>7}" for tree, _ in bands[1:])
         print(f"{hero['name']:16} {everyone['matches']:7} games  {nodes:6} nodes  {share:.1%} with a strategy  bands {sizes}")
-    payload = {
-        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "window": info["label"],
-        "bands": [{"band": ident, "label": label} for ident, label, _ in BANDS],
-        "heroes": built,
-    }
-    text = (
-        "// Ability unlock orders, point-allocation strategies and spend trees, all ranks.\n"
-        "// Other rank bands are in public/ability-orders/<band>/<heroId>.json, loaded on demand.\n"
-        "// The board reads these files and does not call the API.\n"
-        "import type { AbilityOrders } from \"@/lib/ability-path\";\n\n"
-        f"export const abilityOrders: AbilityOrders = {dump(payload)};\n"
-    )
-    OUT.write_text(text)
+    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    index_path = write_index(built, fetched_at, info["label"])
+    band_bytes += index_path.stat().st_size
+    remove_legacy_ts()
     total = sum(MAXES.values()) or 1
     print("maxed abilities:", {k: f"{v / total:.1%}" for k, v in sorted(MAXES.items())})
-    print("wrote", OUT, "heroes", len(built), "bytes", OUT.stat().st_size, "band files bytes", band_bytes)
+    print("wrote", index_path, "heroes", len(built), "json bytes", band_bytes)
 
 
 if __name__ == "__main__":

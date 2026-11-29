@@ -61,8 +61,9 @@ Initiate to Acolyte (11-36), Sentinel to Ritualist (41-66), Emissary to Phantom
 (71-96), Ascendant and Eternus (101-116). Only about 17% of games carry an
 average badge, so bands are much thinner than all ranks. Where a band has no
 eligible option for a pick, the board uses all ranks for that pick and marks it
-"pooled" and low confidence. All ranks ships in the bundle; the bands are JSON files
-in `public/ability-orders/<band>/<heroId>.json`, loaded when picked.
+"pooled" and low confidence. All ranks and the other bands are JSON files in
+`public/ability-orders/<band>/<heroId>.json`, loaded when picked. The hero list
+and data window are in `public/ability-orders/index.json`.
 
 ## Shrinkage strength
 

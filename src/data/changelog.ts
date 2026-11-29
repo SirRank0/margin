@@ -13,6 +13,11 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-11-28",
+    text: "The site now starts faster. Ability order data loads when you open that tab, instead of coming down with the rest of the page.",
+    link: "https://github.com/SirRank0/margin/pull/31",
+  },
+  {
     date: "2026-11-19",
     text: "A new Heatmap tab shows where heroes kill and die in ranked games from the last 30 days. You can look at all heroes or one hero, and switch between kills, deaths, and the kill/death ratio. Spots with only a handful of fights are hidden on the ratio view.",
     link: "https://github.com/SirRank0/margin/pull/28",

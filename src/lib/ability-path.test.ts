@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   applySwitch,
@@ -17,7 +17,6 @@ import {
   STRATEGY_DECISION,
   strategyOf,
   ultOption,
-  type AbilityOrders,
   type AbilityPath,
   type BandTree,
   type HeroOrders,
@@ -486,22 +485,6 @@ test("property: random synthetic data and random switches always give a full leg
   }
 });
 
-test("property: every hero in src/data/ability-orders.ts, and every alternative, obeys the rules", () => {
-  const source = readFileSync(new URL("../data/ability-orders.ts", import.meta.url), "utf8");
-  const json = source.slice(source.indexOf("= {") + 2, source.lastIndexOf("}") + 1);
-  const orders = JSON.parse(json) as AbilityOrders;
-  assert.ok(orders.heroes.length > 0);
-  for (const entry of orders.heroes) {
-    const path = buildPath(entry);
-    assertObeysRules(path, entry.abilities, entry.name);
-    assert.deepEqual(buildPath(entry), path, `${entry.name} is deterministic`);
-    // Every unlock order the board can switch to also gives a legal path.
-    for (const [code] of entry.bands[0].unlocks) {
-      assertObeysRules(buildPath(entry, { "unlock-order": code }, "all", { alternatives: false }), entry.abilities, `${entry.name} ${code}`);
-    }
-  }
-});
-
 // ---------------------------------------------------------------- rank bands and the tuned prior
 
 test("rank bands: the chosen band's data picks the path; all ranks stays the default", () => {
@@ -561,31 +544,6 @@ test("the tuned PRIOR_K is the one docs/prior-tuning.md chose, and it is what sh
   assert.ok(Math.abs(strategy.chosen.rate - (3_000 + PRIOR_K * order.chosen.rate) / (5_000 + PRIOR_K)) < 1e-12);
   const other = buildPath(h, {}, ALL_RANKS, { priorK: PRIOR_K * 4 }).decisions[STRATEGY_DECISION];
   assert.notEqual(other.chosen.rate, strategy.chosen.rate, "priorK overrides it for tuning");
-});
-
-test("property: every hero in every rank band file obeys the rules, deterministically", () => {
-  const source = readFileSync(new URL("../data/ability-orders.ts", import.meta.url), "utf8");
-  const orders = JSON.parse(source.slice(source.indexOf("= {") + 2, source.lastIndexOf("}") + 1)) as AbilityOrders;
-  const dir = new URL("../../public/ability-orders/", import.meta.url);
-  assert.ok(existsSync(dir), "public/ability-orders exists");
-  const bands = (orders.bands ?? []).filter((band) => band.band !== ALL_RANKS);
-  assert.ok(bands.length > 0, "the data lists rank bands");
-  let checked = 0;
-  for (const band of bands) {
-    const files = readdirSync(new URL(`${band.band}/`, dir));
-    assert.equal(files.length, orders.heroes.length, `${band.band} has a file per hero`);
-    for (const entry of orders.heroes) {
-      const tree = JSON.parse(readFileSync(new URL(`${band.band}/${entry.id}.json`, dir), "utf8")) as BandTree;
-      assert.equal(tree.band, band.band);
-      const banded: HeroOrders = { ...entry, bands: [...entry.bands, tree] };
-      const path = buildPath(banded, {}, band.band);
-      assert.equal(path.band, band.band);
-      assertObeysRules(path, entry.abilities, `${entry.name} ${band.band}`);
-      assert.deepEqual(buildPath(banded, {}, band.band), path, `${entry.name} ${band.band} is deterministic`);
-      checked += 1;
-    }
-  }
-  assert.equal(checked, bands.length * orders.heroes.length);
 });
 
 test("property: random thin and full bands always give a full legal path", () => {

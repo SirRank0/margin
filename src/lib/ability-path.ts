@@ -71,7 +71,7 @@ export type BandTree = {
   matches?: number;
 };
 
-/** A rank band the data has: "all" is in the bundle, the others load on demand. */
+/** A rank band the data has. Files live in public/ability-orders/<band>/<heroId>.json. */
 export type BandInfo = { band: string; label: string };
 
 export type HeroOrders = {
@@ -90,7 +90,7 @@ export type AbilityOrders = {
   heroes: HeroOrders[];
 };
 
-/** The band bundled with the site and used when a band is thin. */
+/** The all-ranks band, used when a thinner band does not have enough games. */
 export const ALL_RANKS = "all";
 
 /** One click of the combined path, with where it falls on the boon schedule. */

@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { abilityOrders } from "@/data/ability-orders";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { dataWindow } from "@/data/data-window";
 import {
   ALL_RANKS,
@@ -12,6 +11,13 @@ import {
   type BandTree,
   type Click,
 } from "@/lib/ability-path";
+import {
+  heroOrders,
+  loadAbilityOrdersIndex,
+  loadHeroBand,
+  type AbilityHeroSummary,
+  type AbilityOrdersIndex,
+} from "@/lib/ability-orders-data";
 import { compareHeroNames } from "@/lib/hero-order";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { AbilityTip } from "@/components/ability-card";
@@ -41,24 +47,30 @@ function rankTitle(rank: Click["rank"]) {
   return "5 ability points. This ability has now had 8 points spent on it.";
 }
 
-const BANDS = abilityOrders.bands ?? [{ band: ALL_RANKS, label: "All ranks" }];
-
-/** Rank bands other than all ranks live in public/ability-orders/<band>/<heroId>.json. */
 type Loaded = BandTree | "missing";
 
 export function AbilityPathSection() {
-  const heroes = [...abilityOrders.heroes].sort((a, b) => compareHeroNames(a.name, b.name));
-  const [heroId, setHeroId] = useState(heroes.find((hero) => hero.id === 84)?.id ?? heroes[0]?.id ?? 0);
+  const [index, setIndex] = useState<AbilityOrdersIndex | null>(null);
+  const [indexError, setIndexError] = useState<string | null>(null);
+  const [heroId, setHeroId] = useState<number | null>(null);
   const [bandId, setBandId] = useState(ALL_RANKS);
   const [loaded, setLoaded] = useState<Record<string, Loaded>>({});
   const [branches, setBranches] = useState<Record<string, number>>({});
-  const baseHero = heroes.find((row) => row.id === heroId) ?? heroes[0];
-  const bandKey = `${bandId}/${baseHero?.id ?? 0}`;
-  const bandTree = bandId === ALL_RANKS ? null : loaded[bandKey];
-  const hero = useMemo(
-    () => (baseHero && bandTree && bandTree !== "missing" ? { ...baseHero, bands: [...baseHero.bands, bandTree] } : baseHero),
-    [baseHero, bandTree],
+  const heroes = useMemo(
+    () => (index ? [...index.heroes].sort((a, b) => compareHeroNames(a.name, b.name)) : []),
+    [index],
   );
+  const bands = index?.bands ?? [{ band: ALL_RANKS, label: "All ranks" }];
+  const resolvedHeroId = heroId ?? heroes.find((hero) => hero.id === 84)?.id ?? heroes[0]?.id ?? 0;
+  const baseHero: AbilityHeroSummary | undefined = heroes.find((row) => row.id === resolvedHeroId) ?? heroes[0];
+  const allKey = `${ALL_RANKS}/${baseHero?.id ?? 0}`;
+  const bandKey = `${bandId}/${baseHero?.id ?? 0}`;
+  const allTree = loaded[allKey];
+  const bandTree = bandId === ALL_RANKS ? null : loaded[bandKey];
+  const hero = useMemo(() => {
+    if (!baseHero || !allTree || allTree === "missing") return null;
+    return heroOrders(baseHero, allTree, bandTree && bandTree !== "missing" ? bandTree : undefined);
+  }, [baseHero, allTree, bandTree]);
   const shownBand = bandTree && bandTree !== "missing" ? bandId : ALL_RANKS;
   const path = useMemo(() => (hero ? buildPath(hero, branches, shownBand) : null), [hero, branches, shownBand]);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
@@ -70,24 +82,42 @@ export function AbilityPathSection() {
   const hideTimer = useRef(0);
 
   useEffect(() => {
-    if (bandId === ALL_RANKS || !baseHero || loaded[bandKey] !== undefined) return;
     let live = true;
-    const url = `${import.meta.env.BASE_URL}ability-orders/${bandId}/${baseHero.id}.json`;
-    async function load(): Promise<Loaded> {
-      try {
-        const response = await fetch(url);
-        return response.ok ? ((await response.json()) as BandTree) : "missing";
-      } catch {
-        return "missing";
-      }
-    }
-    void load().then((tree) => {
-      if (live) setLoaded((current) => ({ ...current, [bandKey]: tree }));
-    });
+    void loadAbilityOrdersIndex()
+      .then((data) => {
+        if (!live) return;
+        setIndex(data);
+        setIndexError(null);
+      })
+      .catch(() => {
+        if (live) setIndexError("Couldn't load ability orders.");
+      });
     return () => {
       live = false;
     };
-  }, [bandId, baseHero, bandKey, loaded]);
+  }, []);
+
+  useEffect(() => {
+    if (!baseHero) return;
+    const keys = bandId === ALL_RANKS ? [allKey] : [allKey, bandKey];
+    let live = true;
+    for (const key of keys) {
+      if (loaded[key] !== undefined) continue;
+      const slash = key.indexOf("/");
+      const band = key.slice(0, slash);
+      const id = Number(key.slice(slash + 1));
+      void loadHeroBand(id, band)
+        .then((tree) => {
+          if (live) setLoaded((current) => ({ ...current, [key]: tree }));
+        })
+        .catch(() => {
+          if (live) setLoaded((current) => ({ ...current, [key]: "missing" }));
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [baseHero, allKey, bandKey, bandId, loaded]);
   useEffect(() => {
     const query = window.matchMedia("(max-width: 639px)");
     const apply = () => setCoarse(query.matches);
@@ -111,32 +141,8 @@ export function AbilityPathSection() {
     return () => document.removeEventListener("click", onDocClick);
   }, [pinKey, openKey]);
 
-  if (!hero || !path) return null;
-  const names = new Map(hero.abilities.map((ability) => [ability.id, ability.name]));
-  const strategy = path.decisions.find((decision) => decision.kind === "strategy");
-  const strategySwitched = strategy ? branches[strategy.id] !== undefined : false;
-  const overall = wilson(hero.wins, hero.matches);
-  const activeKey = coarse ? (openKey ?? pinKey) : (hoverKey ?? pinKey);
-  const activeIndex = path.clicks.findIndex((click, index) => `${click.ability}-${click.rank}-${index}` === activeKey);
-  const active = activeIndex >= 0 ? path.clicks[activeIndex] : null;
-  const activeName = active ? names.get(active.ability) : undefined;
-  const activeRow = activeKey ? rows.current.get(activeKey) : undefined;
-  const firstKey = path.clicks.length > 0 ? `${path.clicks[0].ability}-${path.clicks[0].rank}-0` : null;
-  const firstRow = firstKey ? rows.current.get(firstKey) : undefined;
-  const placeTarget = firstRow ?? activeRow;
-
-  function show(key: string) {
-    window.clearTimeout(hideTimer.current);
-    setHoverKey(key);
-  }
-  function hideSoon() {
-    window.clearTimeout(hideTimer.current);
-    hideTimer.current = window.setTimeout(() => setHoverKey(null), 160);
-  }
-
-  return (
-    <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+  const header = (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <h2 className="font-display text-2xl text-fg">Ability order</h2>
           <p className="mt-1 text-pretty text-sm text-muted">
@@ -177,8 +183,9 @@ export function AbilityPathSection() {
             </ul>
           </details>
         </div>
+        {baseHero ? (
         <div className="flex items-end gap-3">
-          <HeroPortrait id={hero.id} name={hero.name} size="card" />
+          <HeroPortrait id={baseHero.id} name={baseHero.name} size="card" />
           <label className="flex flex-col gap-1 text-sm text-muted">
             Rank
             <select
@@ -186,7 +193,7 @@ export function AbilityPathSection() {
               onChange={(event) => { setBandId(event.target.value); setBranches({}); }}
               className="min-h-11 rounded-card border border-line bg-bg px-3 text-sm text-fg"
             >
-              {BANDS.map((row) => (
+              {bands.map((row) => (
                 <option key={row.band} value={row.band}>
                   {row.label}
                 </option>
@@ -196,7 +203,7 @@ export function AbilityPathSection() {
           <label className="flex flex-col gap-1 text-sm text-muted">
           Hero
           <select
-            value={hero.id}
+            value={baseHero.id}
             onChange={(event) => { setHeroId(Number(event.target.value)); setBranches({}); }}
             className="min-h-11 rounded-card border border-line bg-bg px-3 text-sm text-fg"
           >
@@ -208,10 +215,61 @@ export function AbilityPathSection() {
           </select>
         </label>
         </div>
+        ) : null}
       </div>
+  );
+
+  function frame(body: ReactNode) {
+    return (
+      <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
+        {header}
+        {body}
+      </section>
+    );
+  }
+
+  if (!index && !indexError) {
+    return frame(<p className="mt-3 text-sm text-muted">Loading ability orders.</p>);
+  }
+  if (indexError || !index || !baseHero) {
+    return frame(<p className="mt-3 text-sm text-fg">{indexError ?? "Couldn't load ability orders."}</p>);
+  }
+  if (!allTree) {
+    return frame(<p className="mt-3 text-sm text-muted">Loading ability orders.</p>);
+  }
+  if (allTree === "missing") {
+    return frame(<p className="mt-3 text-sm text-fg">Couldn't load this hero's ability order.</p>);
+  }
+  if (!hero || !path) {
+    return frame(<p className="mt-3 text-sm text-fg">Couldn't load this hero's ability order.</p>);
+  }
+  const names = new Map(hero.abilities.map((ability) => [ability.id, ability.name]));
+  const strategy = path.decisions.find((decision) => decision.kind === "strategy");
+  const strategySwitched = strategy ? branches[strategy.id] !== undefined : false;
+  const overall = wilson(hero.wins, hero.matches);
+  const activeKey = coarse ? (openKey ?? pinKey) : (hoverKey ?? pinKey);
+  const activeIndex = path.clicks.findIndex((click, index) => `${click.ability}-${click.rank}-${index}` === activeKey);
+  const active = activeIndex >= 0 ? path.clicks[activeIndex] : null;
+  const activeName = active ? names.get(active.ability) : undefined;
+  const activeRow = activeKey ? rows.current.get(activeKey) : undefined;
+  const firstKey = path.clicks.length > 0 ? `${path.clicks[0].ability}-${path.clicks[0].rank}-0` : null;
+  const firstRow = firstKey ? rows.current.get(firstKey) : undefined;
+  const placeTarget = firstRow ?? activeRow;
+
+  function show(key: string) {
+    window.clearTimeout(hideTimer.current);
+    setHoverKey(key);
+  }
+  function hideSoon() {
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setHoverKey(null), 160);
+  }
+
+  return frame(
+    <>
       <p className="mt-3 text-sm tabular-nums text-muted">
         {pct(overall.p)} ({pct(overall.low)}–{pct(overall.high)}) · {compact(hero.matches)} games ·{" "}
-        {abilityOrders.fetchedAt.slice(0, 10)}
+        {index.fetchedAt.slice(0, 10)}
       </p>
       {bandId !== ALL_RANKS && (
         <p className="mt-1 text-sm text-muted">
@@ -219,7 +277,7 @@ export function AbilityPathSection() {
             ? "Loading this rank band. Showing all ranks until it arrives."
             : bandTree === "missing"
               ? "No data for this rank band. Showing all ranks."
-              : `${BANDS.find((row) => row.band === bandId)?.label ?? bandId}: ${compact(bandTree.matches ?? 0)} games. Picks this band has too few games for use all ranks and are marked low confidence.`}
+              : `${bands.find((row) => row.band === bandId)?.label ?? bandId}: ${compact(bandTree.matches ?? 0)} games. Picks this band has too few games for use all ranks and are marked low confidence.`}
         </p>
       )}
       <p className="mt-2 text-sm text-fg">
@@ -391,6 +449,6 @@ export function AbilityPathSection() {
           );
         })}
       </div>
-    </section>
+    </>
   );
 }

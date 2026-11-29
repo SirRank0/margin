@@ -56,7 +56,7 @@ Rates are rebuilt from the [Deadlock API](https://api.deadlock-api.com). The win
 | --- | --- |
 | `src/data/margin-ranks.ts` | Rank-stratified hero, pair, item, and counter rates |
 | `src/data/margin-lanes.ts` | Duo-versus-duo street matchups |
-| `src/data/ability-orders.ts` | Ability-order branches per hero |
+| `public/ability-orders/` | Ability-order branches per hero, loaded on demand |
 | `src/data/data-window.ts` | Shared window label and median match count |
 
 Rank and lane rates are refreshed on every Pages deploy by `scripts/fetch-rank-slices.py`. Ability orders are committed and refreshed with:
