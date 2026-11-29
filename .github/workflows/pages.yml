@@ -21,6 +21,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # src/data/ability-orders.ts is ~20 MB and growing; tsc ran out of its
+      # default ~4 GB heap on it on Nov 28. The runner has 16 GB.
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
