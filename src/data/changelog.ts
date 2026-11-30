@@ -13,6 +13,11 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-11-29",
+    text: "Win rates, comps, and ability orders now use games since the November 26, 2026 patch. The daily update will move to the next big balance patch on its own.",
+    link: "https://github.com/SirRank0/margin/pull/32",
+  },
+  {
     date: "2026-11-28",
     text: "The site now starts faster. Ability order data loads when you open that tab, instead of coming down with the rest of the page.",
     link: "https://github.com/SirRank0/margin/pull/31",
