@@ -28,18 +28,30 @@ window falls back to the November 26, 2026 patch, published at
 
 Rank slices writes the chosen window to src/data/data-window.ts as soon as it
 is resolved. Ability orders reuse that file so both snapshots share one
-window. resolve() retries /v1/analytics/hero-stats when the call fails or the
-median looks like a broken response (at most 10 games). It will not silently
-fall back to the last 30 days in that case: it reuses the last saved window
-for the same patch if there is one, and otherwise raises.
+window.
+
+API reads go through request_json, which retries 429, 5xx, and timeouts at
+most three times, with exponential backoff starting at 30 seconds, and
+honors a Retry-After header when one is present.
+
+resolve() probes hero-stats at most three times and keeps the highest
+median. A low median only falls back to the last 30 days when the patch
+is still too new for 2,400 games to have piled up (using a conservative
+2,000 games per hero per day). If the patch is old enough that the sample
+should already be large, or a saved window for the same patch already had
+a much larger sample, the probe is treated as partial: keep the patch
+window, or the saved window, and do not silently switch to 30 days.
 """
 
 from __future__ import annotations
 
 import json
 import re
+import socket
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -53,13 +65,62 @@ MIN_BALANCE_CHARS = 2000
 # A median this small after a successful-looking response is treated as a
 # broken or partial hero-stats result, not a real "not enough games yet."
 SUSPICIOUS_MEDIAN = 10
-STATS_ATTEMPTS = 4
-RETRY_SECONDS = (2, 8, 20)
+# Conservative scale used to tell "the patch is too new" from "this probe
+# is a partial result." Observed medians are much higher (~14,000–50,000
+# games per hero per day); this floor is meant to stay well below that.
+GAMES_PER_HERO_PER_DAY = 2000
+PROBE_ATTEMPTS = 3
+HTTP_ATTEMPTS = 3
+BACKOFF_START = 30
+MAX_RETRY_AFTER = 180
+USER_AGENT = "margin/0.1"
 WINDOW_PATH = Path(__file__).resolve().parents[1] / "src" / "data" / "data-window.ts"
 WINDOW_HEADER = (
     "/** Match window shared by the comp rates, lanes, and ability orders. */\n"
 )
 SITE_TZ = ZoneInfo("America/Chicago")
+
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+
+
+def _retry_after_seconds(exc, fallback):
+    headers = getattr(exc, "headers", None)
+    if headers is not None:
+        value = headers.get("Retry-After")
+        if value:
+            try:
+                return min(max(int(str(value).strip()), 0), MAX_RETRY_AFTER)
+            except ValueError:
+                pass
+    return fallback
+
+
+def _is_retryable(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in RETRYABLE_STATUS
+    return isinstance(exc, (TimeoutError, socket.timeout, urllib.error.URLError))
+
+
+def request_json(url, timeout=90, attempts=HTTP_ATTEMPTS, sleep=time.sleep):
+    """GET JSON, retrying 429, 5xx, and timeouts a few times, politely."""
+    last = None
+    for attempt in range(max(1, attempts)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except Exception as exc:
+            last = exc
+            if not _is_retryable(exc) or attempt >= attempts - 1:
+                raise
+            wait = _retry_after_seconds(exc, BACKOFF_START * (2 ** attempt))
+            print(
+                f"patch_window: request failed ({exc}); retrying in {wait}s",
+                file=sys.stderr,
+            )
+            sleep(wait)
+    raise last
+
 
 _PATCH_TITLE = re.compile(
     r"(?i)(?:minor\s+update|gameplay\s+update|shop\s+rework\s+update|"
@@ -219,34 +280,63 @@ def _counts_and_median(rows, playable):
     return counts, median
 
 
-def _suspicious(counts, median, playable):
+def _since_text(patch_at):
+    return patch_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _try_saved(path=WINDOW_PATH):
+    try:
+        return read_window(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None
+
+
+def _expected_median(patch_at, now):
+    days = max(0.0, (now - patch_at).total_seconds() / 86400.0)
+    return GAMES_PER_HERO_PER_DAY * days
+
+
+def _looks_partial(counts, median, playable, patch_at, saved, now):
     if 0 < median <= SUSPICIOUS_MEDIAN:
         return f"median {median} is too small to be a real sample"
-    # A stub or truncated payload often lists only a couple of heroes.
-    # A genuinely small roster (or a one-hero test) is not a broken response.
     if len(playable) >= 12 and counts and len(counts) < len(playable) // 3:
         return f"only {len(counts)} of {len(playable)} heroes had games"
+    if saved and saved.get("since") == _since_text(patch_at) and saved.get("switched"):
+        saved_median = int(saved.get("medianMatches") or 0)
+        if saved_median >= ENOUGH and median < saved_median / 2:
+            return f"median {median} is far below the saved {saved_median} for this patch"
+    expected = _expected_median(patch_at, now)
+    if expected >= ENOUGH and median < ENOUGH:
+        return (
+            f"median {median} is far below the ~{int(expected)} games expected "
+            f"this long after the patch"
+        )
     return None
 
 
-def _info_for(patch_at, patch_label, median):
-    switched = median >= ENOUGH
-    return {
-        "since": patch_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+def _info_for(patch_at, patch_label, median, switched=None):
+    if switched is None:
+        switched = median >= ENOUGH
+    info = {
+        "since": _since_text(patch_at),
         "label": patch_label if switched else "Last 30 days",
         "switched": switched,
         "medianMatches": median,
         "enough": ENOUGH,
-    }, ({"min_unix_timestamp": int(patch_at.timestamp())} if switched else {})
+    }
+    params = {"min_unix_timestamp": int(patch_at.timestamp())} if switched else {}
+    return params, info
+
+
+def _keep_patch_window(median, patch_at, saved, now):
+    if saved and saved.get("since") == _since_text(patch_at) and saved.get("switched"):
+        return True
+    return _expected_median(patch_at, now) >= ENOUGH and median < ENOUGH
 
 
 def _reuse_saved_or_raise(patch_at, last_error, path=WINDOW_PATH):
-    since = patch_at.strftime("%Y-%m-%dT%H:%M:%SZ")
-    try:
-        saved = read_window(path)
-    except (OSError, ValueError, json.JSONDecodeError):
-        saved = None
-    if saved and saved.get("since") == since and saved.get("switched"):
+    saved = _try_saved(path)
+    if saved and saved.get("since") == _since_text(patch_at) and saved.get("switched"):
         print(
             f"patch_window: hero-stats looked broken ({last_error}); "
             f"keeping saved {saved.get('label')} median {saved.get('medianMatches')}",
@@ -258,29 +348,70 @@ def _reuse_saved_or_raise(patch_at, last_error, path=WINDOW_PATH):
     )
 
 
-def resolve(get, sleep=time.sleep, path=WINDOW_PATH):
+def _call_get(get, path, params=None, attempts=1):
+    try:
+        return get(path, params, attempts=attempts)
+    except TypeError:
+        return get(path, params)
+
+
+def resolve(get, sleep=time.sleep, path=WINDOW_PATH, now=None):
+    now = now or datetime.now(timezone.utc)
     patch_at, patch_label = detect(get)
     patch_unix = int(patch_at.timestamp())
     heroes = get("/v1/assets/heroes")
     playable = _playable_ids(heroes)
+    saved = _try_saved(path)
+    best_counts, best_median = None, None
     last_error = None
-    for attempt in range(STATS_ATTEMPTS):
+    for attempt in range(PROBE_ATTEMPTS):
         try:
-            rows = get("/v1/analytics/hero-stats", {"min_unix_timestamp": patch_unix})
+            rows = _call_get(
+                get,
+                "/v1/analytics/hero-stats",
+                {"min_unix_timestamp": patch_unix},
+                attempts=1,
+            )
             counts, median = _counts_and_median(rows, playable)
-            problem = _suspicious(counts, median, playable)
         except Exception as exc:
-            counts, median, problem = [], 0, str(exc)
+            last_error = str(exc)
+            if attempt < PROBE_ATTEMPTS - 1:
+                wait = BACKOFF_START * (2 ** attempt)
+                print(
+                    f"patch_window: hero-stats attempt {attempt + 1} failed ({last_error}); "
+                    f"retrying in {wait}s",
+                    file=sys.stderr,
+                )
+                sleep(wait)
+            continue
+        if best_median is None or median > best_median:
+            best_counts, best_median = counts, median
+        problem = _looks_partial(best_counts, best_median, playable, patch_at, saved, now)
         if problem is None:
-            info, params = _info_for(patch_at, patch_label, median)
-            return params, info
+            return _info_for(patch_at, patch_label, best_median)
         last_error = problem
-        if attempt < STATS_ATTEMPTS - 1:
-            wait = RETRY_SECONDS[min(attempt, len(RETRY_SECONDS) - 1)]
+        if attempt < PROBE_ATTEMPTS - 1:
+            wait = BACKOFF_START * (2 ** attempt)
             print(
-                f"patch_window: hero-stats attempt {attempt + 1} failed ({problem}); "
+                f"patch_window: hero-stats attempt {attempt + 1} looked partial ({problem}); "
                 f"retrying in {wait}s",
                 file=sys.stderr,
             )
             sleep(wait)
-    return _reuse_saved_or_raise(patch_at, last_error, path=path)
+    if best_median is None:
+        return _reuse_saved_or_raise(patch_at, last_error, path=path)
+    if _keep_patch_window(best_median, patch_at, saved, now):
+        if saved and saved.get("since") == _since_text(patch_at) and saved.get("switched"):
+            print(
+                f"patch_window: probe median {best_median} looked partial ({last_error}); "
+                f"keeping saved {saved.get('label')} median {saved.get('medianMatches')}",
+                file=sys.stderr,
+            )
+            return params_from_info(saved), saved
+        print(
+            f"patch_window: probe median {best_median} looked partial ({last_error}); "
+            f"keeping the {patch_label} window",
+            file=sys.stderr,
+        )
+        return _info_for(patch_at, patch_label, best_median, switched=True)
+    return _info_for(patch_at, patch_label, best_median)

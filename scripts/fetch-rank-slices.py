@@ -10,14 +10,13 @@ per rank band, with the same badge filters as the other rates.
 
 import json
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_window import resolve, write_window
+from patch_window import request_json, resolve, write_window
 
 API = "https://api.deadlock-api.com"
 OUT = Path(__file__).resolve().parents[1] / "src" / "data" / "margin-ranks.ts"
@@ -53,13 +52,11 @@ TIERS = [
 ]
 
 
-def get(path, params=None):
+def get(path, params=None, attempts=3):
     url = API + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "margin/0.1"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return json.load(resp)
+    return request_json(url, timeout=90, attempts=attempts)
 
 
 # Pairs below this are too thin for a binomial logit. Shrinkage, not a
