@@ -38,7 +38,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_window import resolve
+from patch_window import load_or_resolve
 
 API = "https://api.deadlock-api.com"
 ROOT = Path(__file__).resolve().parents[1]
@@ -373,8 +373,8 @@ def main():
         if hero.get("id", 0) < 500 and (hero.get("items") or {}).get("signature1") and not hero.get("disabled")
     ]
     playable.sort(key=lambda hero: hero["name"])
-    window, info = resolve(get)
-    print("window", info["label"], "median", info["medianMatches"])
+    window, info = load_or_resolve(get)
+    print("window", info["label"], "median", info["medianMatches"], flush=True)
     if BAND_DIR.exists():
         shutil.rmtree(BAND_DIR)
     raw_dir = Path(args.raw_dir) if args.raw_dir else None

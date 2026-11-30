@@ -25,13 +25,23 @@ window falls back to the November 26, 2026 patch, published at
 2026-11-26 17:21:48 UTC per the Steam community announcement
 "Minor Update - 11-26-2026"
 (https://store.steampowered.com/news/app/1422450/view/680768104678032838).
+
+Rank slices writes the chosen window to src/data/data-window.ts as soon as it
+is resolved. Ability orders reuse that file so both snapshots share one
+window. resolve() retries /v1/analytics/hero-stats when the call fails or the
+median looks like a broken response (at most 10 games). It will not silently
+fall back to the last 30 days in that case: it reuses the last saved window
+for the same patch if there is one, and otherwise raises.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 # Verified from the Steam announcement above. Used when detection fails
@@ -40,6 +50,15 @@ FALLBACK_AT = datetime(2026, 11, 26, 17, 21, 48, tzinfo=timezone.utc)
 FALLBACK_LABEL = "Since the November 26, 2026 patch"
 ENOUGH = 2400
 MIN_BALANCE_CHARS = 2000
+# A median this small after a successful-looking response is treated as a
+# broken or partial hero-stats result, not a real "not enough games yet."
+SUSPICIOUS_MEDIAN = 10
+STATS_ATTEMPTS = 4
+RETRY_SECONDS = (2, 8, 20)
+WINDOW_PATH = Path(__file__).resolve().parents[1] / "src" / "data" / "data-window.ts"
+WINDOW_HEADER = (
+    "/** Match window shared by the comp rates, lanes, and ability orders. */\n"
+)
 SITE_TZ = ZoneInfo("America/Chicago")
 
 _PATCH_TITLE = re.compile(
@@ -133,28 +152,135 @@ def detect(get):
         return FALLBACK_AT, FALLBACK_LABEL
 
 
-def resolve(get):
-    patch_at, patch_label = detect(get)
-    patch_unix = int(patch_at.timestamp())
-    heroes = get("/v1/assets/heroes")
-    playable = {
+def write_window(info, path=WINDOW_PATH):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        WINDOW_HEADER + f"export const dataWindow = {json.dumps(info, indent=2)} as const;\n"
+    )
+    return path
+
+
+def read_window(path=WINDOW_PATH):
+    text = path.read_text()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError(f"{path} has no JSON object")
+    info = json.loads(text[start : end + 1])
+    if not isinstance(info, dict) or "since" not in info or "switched" not in info:
+        raise ValueError(f"{path} is missing since/switched")
+    return info
+
+
+def params_from_info(info):
+    if not info.get("switched"):
+        return {}
+    published = datetime.fromisoformat(info["since"].replace("Z", "+00:00"))
+    if published.tzinfo is None:
+        published = published.replace(tzinfo=timezone.utc)
+    return {"min_unix_timestamp": int(published.timestamp())}
+
+
+def load_or_resolve(get, path=WINDOW_PATH):
+    """Reuse a window already written by rank slices, or resolve a new one."""
+    try:
+        info = read_window(path)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"patch_window: could not reuse {path} ({exc}); resolving", file=sys.stderr)
+        return resolve(get)
+    print(
+        f"patch_window: reusing {info.get('label')} median {info.get('medianMatches')}",
+        flush=True,
+    )
+    return params_from_info(info), info
+
+
+def _playable_ids(heroes):
+    return {
         hero["id"]
         for hero in heroes
         if hero.get("id", 0) < 500
         and not hero.get("disabled")
         and (hero.get("items") or {}).get("signature1")
     }
-    rows = get("/v1/analytics/hero-stats", {"min_unix_timestamp": patch_unix})
+
+
+def _counts_and_median(rows, playable):
+    if not isinstance(rows, list):
+        raise TypeError(f"hero-stats expected a list, got {type(rows).__name__}")
     counts = sorted(
-        row["matches"] for row in rows if row["hero_id"] in playable and row["matches"] > 0
+        row["matches"]
+        for row in rows
+        if isinstance(row, dict)
+        and row.get("hero_id") in playable
+        and row.get("matches", 0) > 0
     )
     median = counts[len(counts) // 2] if counts else 0
-    info = {
+    return counts, median
+
+
+def _suspicious(counts, median, playable):
+    if 0 < median <= SUSPICIOUS_MEDIAN:
+        return f"median {median} is too small to be a real sample"
+    # A stub or truncated payload often lists only a couple of heroes.
+    # A genuinely small roster (or a one-hero test) is not a broken response.
+    if len(playable) >= 12 and counts and len(counts) < len(playable) // 3:
+        return f"only {len(counts)} of {len(playable)} heroes had games"
+    return None
+
+
+def _info_for(patch_at, patch_label, median):
+    switched = median >= ENOUGH
+    return {
         "since": patch_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "label": patch_label if median >= ENOUGH else "Last 30 days",
-        "switched": median >= ENOUGH,
+        "label": patch_label if switched else "Last 30 days",
+        "switched": switched,
         "medianMatches": median,
         "enough": ENOUGH,
-    }
-    params = {"min_unix_timestamp": patch_unix} if info["switched"] else {}
-    return params, info
+    }, ({"min_unix_timestamp": int(patch_at.timestamp())} if switched else {})
+
+
+def _reuse_saved_or_raise(patch_at, last_error, path=WINDOW_PATH):
+    since = patch_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        saved = read_window(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        saved = None
+    if saved and saved.get("since") == since and saved.get("switched"):
+        print(
+            f"patch_window: hero-stats looked broken ({last_error}); "
+            f"keeping saved {saved.get('label')} median {saved.get('medianMatches')}",
+            file=sys.stderr,
+        )
+        return params_from_info(saved), saved
+    raise RuntimeError(
+        f"hero-stats looked broken ({last_error}); not falling back to the last 30 days"
+    )
+
+
+def resolve(get, sleep=time.sleep, path=WINDOW_PATH):
+    patch_at, patch_label = detect(get)
+    patch_unix = int(patch_at.timestamp())
+    heroes = get("/v1/assets/heroes")
+    playable = _playable_ids(heroes)
+    last_error = None
+    for attempt in range(STATS_ATTEMPTS):
+        try:
+            rows = get("/v1/analytics/hero-stats", {"min_unix_timestamp": patch_unix})
+            counts, median = _counts_and_median(rows, playable)
+            problem = _suspicious(counts, median, playable)
+        except Exception as exc:
+            counts, median, problem = [], 0, str(exc)
+        if problem is None:
+            info, params = _info_for(patch_at, patch_label, median)
+            return params, info
+        last_error = problem
+        if attempt < STATS_ATTEMPTS - 1:
+            wait = RETRY_SECONDS[min(attempt, len(RETRY_SECONDS) - 1)]
+            print(
+                f"patch_window: hero-stats attempt {attempt + 1} failed ({problem}); "
+                f"retrying in {wait}s",
+                file=sys.stderr,
+            )
+            sleep(wait)
+    return _reuse_saved_or_raise(patch_at, last_error, path=path)
