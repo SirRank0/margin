@@ -31,14 +31,13 @@ import gzip
 import json
 import shutil
 import urllib.parse
-import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_window import load_or_resolve
+from patch_window import load_or_resolve, request_json
 
 API = "https://api.deadlock-api.com"
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,13 +70,11 @@ MIN_SHARE = 0.05
 MAXES = defaultdict(int)
 
 
-def get(path, params=None):
+def get(path, params=None, attempts=3):
     url = API + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "margin/0.1"})
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        return json.load(resp)
+    return request_json(url, timeout=180, attempts=attempts)
 
 
 class Node:

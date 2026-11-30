@@ -5,12 +5,19 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import email.message
+import io
+import json
+import urllib.error
+from unittest.mock import patch
+
 import patch_window
 from patch_window import (
+    BACKOFF_START,
     ENOUGH,
     FALLBACK_AT,
     FALLBACK_LABEL,
@@ -19,9 +26,29 @@ from patch_window import (
     load_or_resolve,
     params_from_info,
     read_window,
+    request_json,
     resolve,
     write_window,
 )
+
+
+FRESH_NOW = FALLBACK_AT + timedelta(hours=8)
+SETTLED_NOW = FALLBACK_AT + timedelta(days=4)
+PARTIAL_ROWS = [
+    {"hero_id": 1, "matches": 2200},
+    {"hero_id": 2, "matches": 1990},
+    {"hero_id": 3, "matches": 1800},
+]
+GOOD_ROWS = [
+    {"hero_id": 1, "matches": 50000},
+    {"hero_id": 2, "matches": 40000},
+    {"hero_id": 3, "matches": 30000},
+]
+THREE_HEROES = [
+    {"id": 1, "disabled": False, "items": {"signature1": "a"}},
+    {"id": 2, "disabled": False, "items": {"signature1": "b"}},
+    {"id": 3, "disabled": False, "items": {"signature1": "c"}},
+]
 
 
 def steam(title, pub_date, content, source="steam"):
@@ -185,7 +212,7 @@ class DetectAndResolveTest(unittest.TestCase):
                 return rows
             self.fail(f"unexpected path {path}")
 
-        params, info = resolve(get)
+        params, info = resolve(get, now=FRESH_NOW, sleep=lambda _s: self.fail("should not retry"))
         self.assertEqual(params, {})
         self.assertEqual(info["label"], "Last 30 days")
         self.assertFalse(info["switched"])
@@ -219,9 +246,9 @@ class DetectAndResolveTest(unittest.TestCase):
                 return good
             self.fail(f"unexpected path {path}")
 
-        params, info = resolve(get, sleep=waits.append)
+        params, info = resolve(get, sleep=waits.append, now=SETTLED_NOW)
         self.assertEqual(calls["stats"], 3)
-        self.assertEqual(waits, [2, 8])
+        self.assertEqual(waits, [BACKOFF_START, BACKOFF_START * 2])
         self.assertTrue(info["switched"])
         self.assertEqual(info["medianMatches"], 40000)
         self.assertEqual(params, {"min_unix_timestamp": int(FALLBACK_AT.timestamp())})
@@ -247,7 +274,9 @@ class DetectAndResolveTest(unittest.TestCase):
                 return rows
             self.fail(f"unexpected path {path}")
 
-        params, info = resolve(get, sleep=lambda _s: self.fail("should not retry"))
+        params, info = resolve(
+            get, now=FRESH_NOW, sleep=lambda _s: self.fail("should not retry")
+        )
         self.assertEqual(params, {})
         self.assertEqual(info["label"], "Last 30 days")
         self.assertEqual(info["medianMatches"], 100)
@@ -278,7 +307,7 @@ class DetectAndResolveTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "data-window.ts"
             write_window(saved, path)
-            params, info = resolve(get, sleep=lambda _s: None, path=path)
+            params, info = resolve(get, sleep=lambda _s: None, path=path, now=SETTLED_NOW)
         self.assertEqual(info["medianMatches"], 182585)
         self.assertTrue(info["switched"])
         self.assertEqual(params, {"min_unix_timestamp": int(FALLBACK_AT.timestamp())})
@@ -306,7 +335,181 @@ class DetectAndResolveTest(unittest.TestCase):
             path = Path(tmp) / "data-window.ts"
             write_window(saved, path)
             with self.assertRaisesRegex(RuntimeError, "not falling back to the last 30 days"):
-                resolve(get, sleep=lambda _s: None, path=path)
+                resolve(get, sleep=lambda _s: None, path=path, now=SETTLED_NOW)
+
+
+
+    def test_resolve_takes_the_highest_median_and_stops_once_it_looks_solid(self):
+        calls = {"stats": 0}
+        waits = []
+        series = [PARTIAL_ROWS, GOOD_ROWS]
+
+        def get(path, params=None, attempts=1):
+            if path == "/v2/patches":
+                return [NOV26]
+            if path == "/v1/assets/heroes":
+                return THREE_HEROES
+            if path == "/v1/analytics/hero-stats":
+                rows = series[calls["stats"]]
+                calls["stats"] += 1
+                return rows
+            self.fail(f"unexpected path {path}")
+
+        params, info = resolve(get, sleep=waits.append, now=SETTLED_NOW)
+        self.assertEqual(calls["stats"], 2)
+        self.assertEqual(waits, [BACKOFF_START])
+        self.assertTrue(info["switched"])
+        self.assertEqual(info["medianMatches"], 40000)
+        self.assertEqual(params, {"min_unix_timestamp": int(FALLBACK_AT.timestamp())})
+
+    def test_resolve_keeps_the_patch_window_when_a_low_median_is_too_small_for_the_patch_age(self):
+        calls = {"stats": 0}
+        waits = []
+
+        def get(path, params=None, attempts=1):
+            if path == "/v2/patches":
+                return [NOV26]
+            if path == "/v1/assets/heroes":
+                return THREE_HEROES
+            if path == "/v1/analytics/hero-stats":
+                calls["stats"] += 1
+                return PARTIAL_ROWS
+            self.fail(f"unexpected path {path}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "missing.ts"
+            params, info = resolve(get, sleep=waits.append, path=path, now=SETTLED_NOW)
+        self.assertEqual(calls["stats"], 3)
+        self.assertEqual(waits, [BACKOFF_START, BACKOFF_START * 2])
+        self.assertTrue(info["switched"])
+        self.assertEqual(info["label"], FALLBACK_LABEL)
+        self.assertEqual(info["medianMatches"], 1990)
+        self.assertEqual(params, {"min_unix_timestamp": int(FALLBACK_AT.timestamp())})
+
+    def test_resolve_reuses_saved_window_when_a_partial_median_is_far_below_it(self):
+        saved = {
+            "since": "2026-11-26T17:21:48Z",
+            "label": FALLBACK_LABEL,
+            "switched": True,
+            "medianMatches": 182585,
+            "enough": ENOUGH,
+        }
+
+        def get(path, params=None, attempts=1):
+            if path == "/v2/patches":
+                return [NOV26]
+            if path == "/v1/assets/heroes":
+                return THREE_HEROES
+            if path == "/v1/analytics/hero-stats":
+                return PARTIAL_ROWS
+            self.fail(f"unexpected path {path}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "data-window.ts"
+            write_window(saved, path)
+            params, info = resolve(get, sleep=lambda _s: None, path=path, now=SETTLED_NOW)
+        self.assertEqual(info["medianMatches"], 182585)
+        self.assertTrue(info["switched"])
+        self.assertEqual(params, {"min_unix_timestamp": int(FALLBACK_AT.timestamp())})
+
+    def test_resolve_uses_30_days_when_a_new_patch_really_is_still_thin(self):
+        def get(path, params=None, attempts=1):
+            if path == "/v2/patches":
+                return [NOV26]
+            if path == "/v1/assets/heroes":
+                return THREE_HEROES
+            if path == "/v1/analytics/hero-stats":
+                return PARTIAL_ROWS
+            self.fail(f"unexpected path {path}")
+
+        params, info = resolve(
+            get, now=FRESH_NOW, sleep=lambda _s: self.fail("should not retry")
+        )
+        self.assertEqual(params, {})
+        self.assertEqual(info["label"], "Last 30 days")
+        self.assertFalse(info["switched"])
+        self.assertEqual(info["medianMatches"], 1990)
+
+
+class RequestJsonTest(unittest.TestCase):
+    def _error(self, code, reason, retry_after=None):
+        headers = email.message.Message()
+        if retry_after is not None:
+            headers["Retry-After"] = str(retry_after)
+        return urllib.error.HTTPError("https://api.example/stats", code, reason, headers, None)
+
+    def test_retries_504_then_succeeds(self):
+        payload = {"ok": True}
+        waits = []
+        responses = [
+            self._error(504, "Gateway Timeout"),
+            io.BytesIO(json.dumps(payload).encode()),
+        ]
+
+        def opener(req, timeout=90):
+            item = responses.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return _Cm(item)
+
+        with patch("patch_window.urllib.request.urlopen", side_effect=opener):
+            result = request_json("https://api.example/stats", sleep=waits.append)
+        self.assertEqual(result, payload)
+        self.assertEqual(waits, [BACKOFF_START])
+        self.assertEqual(responses, [])
+
+    def test_honors_retry_after(self):
+        payload = {"ok": True}
+        waits = []
+        responses = [
+            self._error(429, "Too Many Requests", retry_after=45),
+            io.BytesIO(json.dumps(payload).encode()),
+        ]
+
+        def opener(req, timeout=90):
+            item = responses.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return _Cm(item)
+
+        with patch("patch_window.urllib.request.urlopen", side_effect=opener):
+            result = request_json("https://api.example/stats", sleep=waits.append)
+        self.assertEqual(result, payload)
+        self.assertEqual(waits, [45])
+
+    def test_gives_up_after_three_attempts(self):
+        waits = []
+        err = self._error(504, "Gateway Timeout")
+
+        def opener(req, timeout=90):
+            raise err
+
+        with patch("patch_window.urllib.request.urlopen", side_effect=opener):
+            with self.assertRaises(urllib.error.HTTPError):
+                request_json("https://api.example/stats", sleep=waits.append)
+        self.assertEqual(waits, [BACKOFF_START, BACKOFF_START * 2])
+
+    def test_does_not_retry_client_errors(self):
+        waits = []
+
+        def opener(req, timeout=90):
+            raise self._error(404, "Not Found")
+
+        with patch("patch_window.urllib.request.urlopen", side_effect=opener):
+            with self.assertRaises(urllib.error.HTTPError):
+                request_json("https://api.example/stats", sleep=waits.append)
+        self.assertEqual(waits, [])
+
+
+class _Cm:
+    def __init__(self, value):
+        self.value = value
+
+    def __enter__(self):
+        return self.value
+
+    def __exit__(self, *args):
+        return False
 
 
 class WindowFileTest(unittest.TestCase):
