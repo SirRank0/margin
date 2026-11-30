@@ -31,6 +31,8 @@ jobs:
       # The daily run (or a manual run) downloads fresh data and saves it back.
       - name: Download fresh data
         if: github.event_name != 'push'
+        env:
+          PYTHONUNBUFFERED: "1"
         run: |
           python3 scripts/fetch-rank-slices.py
           python3 scripts/fetch-ability-orders.py
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "SirRank0"
           git config user.email "sirrank0@users.noreply.github.com"
-          git add src/data/margin-ranks.ts src/data/shop-items.ts public/ability-orders
+          git add src/data/margin-ranks.ts src/data/margin-lanes.ts src/data/data-window.ts src/data/shop-items.ts public/ability-orders
           git diff --cached --quiet || (git commit -m "Daily data refresh" && git push)
       - uses: actions/upload-pages-artifact@v5
         with:

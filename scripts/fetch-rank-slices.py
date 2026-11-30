@@ -17,7 +17,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_window import resolve
+from patch_window import resolve, write_window
 
 API = "https://api.deadlock-api.com"
 OUT = Path(__file__).resolve().parents[1] / "src" / "data" / "margin-ranks.ts"
@@ -201,7 +201,9 @@ def slice_meta(heroes, pairs, items, names, counters=None):
 def main():
     names = {hero["id"]: hero["name"] for hero in get("/v1/assets/heroes")}
     window, info = resolve(get)
-    print("window", info["label"], "median", info["medianMatches"])
+    print("window", info["label"], "median", info["medianMatches"], flush=True)
+    window_path = write_window(info)
+    print("wrote", window_path, flush=True)
     bands = [("all", "All ranks", {})]
     for tier, label in TIERS:
         bands.append(
@@ -258,12 +260,7 @@ def main():
         f"export const rankSlices: RankSlice[] = {payload};\n"
     )
     print("wrote", OUT, "bytes", OUT.stat().st_size)
-    window_path = Path(__file__).resolve().parents[1] / "src" / "data" / "data-window.ts"
-    window_path.write_text(
-        "/** Match window shared by the comp rates, lanes, and ability orders. */\n"
-        f"export const dataWindow = {json.dumps(info, indent=2)} as const;\n"
-    )
-    print("wrote", window_path)
+
     def format_lanes(rows):
         return ",\n".join(
             f"  {{a:{r['a']},b:{r['b']},c:{r['c']},d:{r['d']},wins:{r['wins']},matches:{r['matches']}}}"
