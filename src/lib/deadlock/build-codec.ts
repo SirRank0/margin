@@ -277,10 +277,13 @@ function columnMods(column: BuildColumn): BuildMod[] {
 
 /**
  * A build the game can import. Field numbers match CMsgHeroBuild:
- * hero id 2, name 5, description 6, details 10, tags 11. Details hold the
- * shop categories (name, note, items, item annotations) and the ability order.
+ * build id 1, hero id 2, name 5, description 6, origin build id 9, details 10,
+ * tags 11. Details hold the shop categories (name, note, items, item
+ * annotations) and the ability order.
  */
 export function encodeHeroBuild(input: {
+  buildId?: number;
+  originBuildId?: number;
   heroId: number;
   name: string;
   description?: string;
@@ -318,12 +321,24 @@ export function encodeHeroBuild(input: {
     ...categories.map((bytes): Field => ({ field: 1, wire: 2, bytes })),
     { field: 2, wire: 2, bytes: skillOrder(input.clicks) },
   ]);
+  const buildId =
+    typeof input.buildId === "number" && Number.isSafeInteger(input.buildId) && input.buildId > 0
+      ? input.buildId
+      : 1;
   const fields: Field[] = [
+    { field: 1, wire: 0, value: buildId },
     { field: 2, wire: 0, value: input.heroId },
     { field: 5, wire: 2, bytes: encodeString(input.name.trim().slice(0, 64)) },
   ];
   const description = input.description?.trim();
-  if (description) fields.push({ field: 6, wire: 2, bytes: encodeString(description.slice(0, 280)) });
+  if (description) fields.push({ field: 6, wire: 2, bytes: encodeString(description) });
+  if (
+    typeof input.originBuildId === "number" &&
+    Number.isSafeInteger(input.originBuildId) &&
+    input.originBuildId > 0
+  ) {
+    fields.push({ field: 9, wire: 0, value: input.originBuildId });
+  }
   fields.push({ field: 10, wire: 2, bytes: details });
   for (const tag of input.tags ?? []) {
     if (tag > 0) fields.push({ field: 11, wire: 0, value: tag });
@@ -350,6 +365,8 @@ export type DecodedColumn = {
 };
 
 export type DecodedBuild = {
+  buildId?: number;
+  originBuildId?: number;
   heroId: number;
   name: string;
   description: string;
@@ -361,9 +378,11 @@ export type DecodedBuild = {
 /** Read a build we encoded, or one copied out of the game. */
 export function readHeroBuild(decoded: Uint8Array): DecodedBuild {
   const fields = parseMessage(decoded);
+  const buildIdField = fields.find((entry): entry is VarintField => entry.field === 1 && entry.wire === 0);
   const hero = fields.find((entry): entry is VarintField => entry.field === 2 && entry.wire === 0);
   const nameField = fields.find((entry): entry is BytesField => entry.field === 5 && entry.wire === 2);
   const descriptionField = fields.find((entry): entry is BytesField => entry.field === 6 && entry.wire === 2);
+  const originField = fields.find((entry): entry is VarintField => entry.field === 9 && entry.wire === 0);
   const details = fields.find((entry): entry is BytesField => entry.field === 10 && entry.wire === 2);
   if (!hero || !details) throw new BuildCodecError("This build is missing a hero or its items.");
   const inner = parseMessage(details.bytes);
@@ -375,6 +394,8 @@ export function readHeroBuild(decoded: Uint8Array): DecodedBuild {
     .filter((entry): entry is VarintField => entry.field === 11 && entry.wire === 0 && entry.value > 0)
     .map((entry) => entry.value);
   return {
+    ...(buildIdField && buildIdField.value > 0 ? { buildId: buildIdField.value } : {}),
+    ...(originField && originField.value > 0 ? { originBuildId: originField.value } : {}),
     heroId: hero.value,
     name: nameField ? decodeName(nameField.bytes) : "",
     description: descriptionField ? decodeName(descriptionField.bytes) : "",
@@ -541,6 +562,8 @@ type PublicCategory = {
 
 /** The `hero_build` object from GET /v1/builds. */
 export type PublicHeroBuild = {
+  hero_build_id?: number | null;
+  origin_build_id?: number | null;
   hero_id?: number | null;
   name?: string | null;
   description?: string | null;
@@ -598,6 +621,10 @@ export function readPublicBuild(hero: PublicHeroBuild): DecodedBuild {
     clicks.push(annotation ? { ability: step.ability_id, rank, annotation } : { ability: step.ability_id, rank });
   }
   return {
+    ...(typeof hero.hero_build_id === "number" && hero.hero_build_id > 0 ? { buildId: hero.hero_build_id } : {}),
+    ...(typeof hero.origin_build_id === "number" && hero.origin_build_id > 0
+      ? { originBuildId: hero.origin_build_id }
+      : {}),
     heroId,
     name: hero.name?.trim() ?? "",
     description: hero.description?.trim() ?? "",

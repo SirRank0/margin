@@ -13,6 +13,10 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    text: "The Build editor now matches Deadlock's in-game shop and build screen (dark sidebar, six vertical tabs, catalog sheets, torn-paper tooltips, and an interactive 32-point ability order editor), and exported build codes now include a build ID so the game accepts them.",
+  },
+  {
     date: "2026-11-29",
     text: "Win rates, comps, and ability orders now use games since the November 26, 2026 patch. The daily update will move to the next big balance patch on its own.",
     link: "https://github.com/SirRank0/margin/pull/32",
