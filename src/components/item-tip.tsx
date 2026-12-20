@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { shopItems, type ShopCast, type ShopItem, type ShopScale, type ShopStat } from "@/data/shop-items";
+import { shopAsset, tooltipAssetVars } from "@/lib/deadlock/shop-assets";
 
 const byId = new Map(shopItems.map((item) => [item.id, item]));
 
@@ -198,6 +199,7 @@ export function ItemTip({
   }, [anchor, item.id]);
 
   if (typeof document === "undefined") return null;
+  const tipVars = tooltipAssetVars(item.slot);
   return createPortal(
     <div
       ref={ref}
@@ -206,87 +208,105 @@ export function ItemTip({
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       style={{
+        ...tipVars,
         left: pos.left,
         top: pos.top,
         width: pos.width,
         maxHeight: pos.maxHeight,
         visibility: pos.ready ? "visible" : "hidden",
       }}
-      className={`item-tip fixed z-[80] overflow-y-auto overscroll-contain rounded-card shadow-lg ${pinned ? "" : "pointer-events-none"}`}
+      className={`dl-tip-wrap fixed z-[80] ${pinned ? "" : "pointer-events-none"}`}
       data-slot={item.slot}
     >
-      <div className="item-tip-head px-3 py-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold leading-tight">{item.name}</h3>
-          {pinned && onClose ? (
-            <button type="button" onClick={onClose} className="min-h-11 shrink-0 px-2 text-sm">
-              Close
+      <div className="dl-tip overflow-y-auto overscroll-contain" style={{ maxHeight: pos.maxHeight }}>
+        <div className="dl-tip-head">
+          <div className="flex items-start justify-between gap-2">
+            <h3>{item.name}</h3>
+            {pinned && onClose ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="min-h-8 shrink-0 rounded bg-black/45 px-2 py-1 text-xs font-semibold text-[#ffefd7] hover:bg-black/70"
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
+          <div className="dl-tip-price">
+            <img src={shopAsset("souls-tooltip.svg")} alt="" width={12} height={20} aria-hidden="true" />
+            <span>{money(item.cost)}</span>
+            {item.imbue ? <span className="dl-tip-imbue-pill">{item.imbue}</span> : null}
+          </div>
+        </div>
+        <div className="dl-tip-body flex flex-col gap-1.5 text-sm">
+          {item.innate.length > 0 ? (
+            <div className="flex flex-col gap-0.5 pt-1">
+              {item.innate.map((stat) => (
+                <p key={`${stat.n}-${stat.v}`} className="font-semibold text-[#d7f7a8]">
+                  {stat.v} <span className="font-normal text-[#fff0d5]">{stat.n}</span>
+                  {stat.sc ? (
+                    <>
+                      {" "}
+                      <ScaleMark scale={stat.sc} />
+                    </>
+                  ) : null}
+                </p>
+              ))}
+            </div>
+          ) : null}
+          {showCast ? (
+            <div className="dl-tip-band">
+              <span>{castLabel(item.cast)}</span>
+              {item.cooldown ? (
+                <span className="inline-flex items-center gap-1 text-sm font-semibold">
+                  <Clock />
+                  {item.cooldown}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+          {item.body ? (
+            <p className="text-pretty leading-snug text-[#fff0d5]">
+              <RichText text={item.body} />
+            </p>
+          ) : null}
+          {item.effects.length > 0 ? (
+            <div className="mt-1 flex flex-col gap-1">
+              {item.effects.map((stat) => (
+                <StatRow key={`${stat.n}-${stat.v}`} stat={stat} />
+              ))}
+            </div>
+          ) : null}
+          {components.length > 0 ? (
+            <div className="dl-tip-upgrades">
+              <h4>Upgrades from</h4>
+              <ul className="flex flex-col gap-1.5 p-2">
+                {components.map((component) => (
+                  <li key={component.id} className="flex items-center gap-2 text-xs font-semibold text-[#fff0d5]">
+                    <img
+                      src={component.image}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="size-6 rounded bg-[#ffefd7] object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                    <span>{component.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {pinned && actionLabel && onAction ? (
+            <button
+              type="button"
+              onClick={onAction}
+              className="mt-2 min-h-10 rounded bg-[#ffefd7] px-3 text-sm font-bold text-[#10130d] hover:bg-white"
+            >
+              {actionLabel}
             </button>
           ) : null}
         </div>
-      </div>
-      <div className="item-tip-body flex flex-col gap-1 px-3 py-2 text-sm">
-        <p className="font-semibold text-soul">{money(item.cost)}</p>
-        {item.imbue ? <p className="text-xs text-spirit">{item.imbue}</p> : null}
-        {item.innate.map((stat) => (
-          <p key={`${stat.n}-${stat.v}`} className="font-medium text-stat">
-            {stat.v} {stat.n}
-            {stat.sc ? (
-              <>
-                {" "}
-                <ScaleMark scale={stat.sc} />
-              </>
-            ) : null}
-          </p>
-        ))}
-        {showCast ? (
-          <div className="mt-1 flex items-center justify-between gap-2 font-semibold">
-            <span>{castLabel(item.cast)}</span>
-            {item.cooldown ? (
-              <span className="inline-flex items-center gap-1 font-medium">
-                <Clock />
-                {item.cooldown}
-              </span>
-            ) : null}
-          </div>
-        ) : null}
-        {item.body ? (
-          <p className="text-pretty leading-snug">
-            <RichText text={item.body} />
-          </p>
-        ) : null}
-        {item.effects.length > 0 ? (
-          <div className="mt-1 flex flex-col gap-1">
-            {item.effects.map((stat) => (
-              <StatRow key={`${stat.n}-${stat.v}`} stat={stat} />
-            ))}
-          </div>
-        ) : null}
-        {components.length > 0 ? (
-          <div className="mt-2 border-t border-fg/25 pt-2">
-            <p className="text-xs font-semibold tracking-wide">Upgrades from</p>
-            <ul className="mt-1 flex flex-col gap-1">
-              {components.map((component) => (
-                <li key={component.id} className="flex items-center gap-2">
-                  <img
-                    src={component.image}
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="size-6 rounded-card bg-fg object-contain"
-                    referrerPolicy="no-referrer"
-                  />
-                  <span>{component.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        {pinned && actionLabel && onAction ? (
-          <button type="button" onClick={onAction} className="mt-2 min-h-11 rounded-card bg-fg px-3 text-sm font-semibold text-ink">
-            {actionLabel}
-          </button>
-        ) : null}
       </div>
     </div>,
     document.body,

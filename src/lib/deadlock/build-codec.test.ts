@@ -102,3 +102,54 @@ test("a public build payload becomes the same canvas", () => {
     { ability: 2521902222, rank: 5, annotation: "Max this" },
   ]);
 });
+
+test("buildId and originBuildId round-trip, and new builds default buildId to 1", () => {
+  const fromScratch = encodeHeroBuild({
+    heroId: 19,
+    name: "Fresh Shiv",
+    columns: [{ name: "Early Game", mods: [{ id: 1342610602 }] }],
+    clicks: [],
+  });
+  const readScratch = readHeroBuild(fromScratch);
+  assert.equal(readScratch.buildId, 1);
+  assert.equal(readScratch.originBuildId, undefined);
+
+  const imported = encodeHeroBuild({
+    buildId: 421987,
+    originBuildId: 1084,
+    heroId: 19,
+    name: "Imported Shiv",
+    columns: [{ name: "Early Game", mods: [{ id: 1342610602 }] }],
+    clicks: [],
+  });
+  const readImported = readHeroBuild(imported);
+  assert.equal(readImported.buildId, 421987);
+  assert.equal(readImported.originBuildId, 1084);
+});
+
+test("long descriptions are preserved without 280-char truncation", () => {
+  const longDesc = "Detailed build guide. ".repeat(25).trim();
+  assert.ok(longDesc.length > 400);
+  const encoded = encodeHeroBuild({
+    buildId: 99,
+    heroId: 19,
+    name: "Long Desc Build",
+    description: longDesc,
+    columns: [{ name: "Early", mods: [] }],
+    clicks: [],
+  });
+  const read = readHeroBuild(encoded);
+  assert.equal(read.description, longDesc);
+});
+
+test("readPublicBuild preserves hero_build_id and origin_build_id", () => {
+  const read = readPublicBuild({
+    hero_build_id: 778560,
+    origin_build_id: 1084,
+    hero_id: 72,
+    name: "Public Build",
+    details: { mod_categories: [] },
+  });
+  assert.equal(read.buildId, 778560);
+  assert.equal(read.originBuildId, 1084);
+});
