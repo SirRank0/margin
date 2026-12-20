@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ShopItem, ShopSlot } from "@/data/shop-items";
+import { ITEM_SHOP_FILTERS } from "@/data/shop-item-filters";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -204,54 +205,149 @@ export function cqw(px: number): string {
 
 export type AllItemsFilter = "physical" | "spirit" | "defense" | "mobility" | "disruption" | "misc";
 
-export const ALL_ITEM_FILTERS: Array<{ id: AllItemsFilter; label: string }> = [
-  { id: "physical", label: "Physical" },
-  { id: "spirit", label: "Spirit" },
-  { id: "defense", label: "Defense" },
-  { id: "mobility", label: "Mobility" },
-  { id: "disruption", label: "Disruption" },
-  { id: "misc", label: "Misc" },
+/** One stat checkbox inside a filter category's dropdown (game: EShopFilters_t). */
+export type ShopFilterStat = { id: string; label: string };
+
+export type ShopFilterEntry =
+  | { kind: "stat"; stat: ShopFilterStat }
+  | { kind: "group"; label: string; stats: ShopFilterStat[] };
+
+export type ShopFilterCategory = {
+  id: AllItemsFilter;
+  label: string;
+  entries: ShopFilterEntry[];
+};
+
+const stat = (id: string, label: string): ShopFilterEntry => ({ kind: "stat", stat: { id, label } });
+const group = (label: string, stats: Array<[string, string]>): ShopFilterEntry => ({
+  kind: "group",
+  label,
+  stats: stats.map(([id, l]) => ({ id, label: l })),
+});
+
+/**
+ * The All Items filter bar, matching citadel_ui_shop_filters.xml and the
+ * CitadelShopFilterCategory_* / EShopFilter* English strings in the game.
+ */
+export const SHOP_FILTER_CATEGORIES: ShopFilterCategory[] = [
+  {
+    id: "physical",
+    label: "Physical",
+    entries: [
+      group("Gun Improvements", [
+        ["weapon_damage", "Weapon Damage"],
+        ["weapon_ammo", "Ammo"],
+        ["weapon_fire_rate", "Fire Rate"],
+        ["weapon_bullet_velocity", "Bullet Velocity"],
+        ["weapon_range", "Range"],
+      ]),
+      stat("melee", "Melee"),
+      stat("physical_additional_damage", "Additional Physical Damage"),
+    ],
+  },
+  {
+    id: "spirit",
+    label: "Spirit",
+    entries: [
+      group("Ability Improvements", [
+        ["spirit_damage", "Spirit Power"],
+        ["spirit_cooldown_and_charges", "Cooldown & Charges"],
+        ["spirit_duration", "Duration"],
+        ["spirit_range", "Range"],
+      ]),
+      group("Additional Damage", [
+        ["spirit_additional_damage", "Spirit Damage"],
+        ["spirit_additional_damage_pct", "Health % Damage"],
+      ]),
+    ],
+  },
+  {
+    id: "defense",
+    label: "Defense",
+    entries: [
+      group("Health", [
+        ["hp", "HP"],
+        ["regen", "Regen"],
+        ["out_of_combat_regen", "Out of Combat Regen"],
+        ["barrier", "Barrier"],
+        ["healing", "Healing"],
+        ["lifesteal", "Lifesteal"],
+      ]),
+      group("Resistances", [
+        ["physical_resist", "Physical Resistance"],
+        ["spirit_resist", "Spirit Resistance"],
+        ["melee_resist", "Melee Resistance"],
+        ["debuff_resist", "Debuff Resistance"],
+        ["slow_resist", "Slow Resistance"],
+      ]),
+      stat("anti_cc", "Anti-CC"),
+      stat("invulnerability", "Invulnerability"),
+    ],
+  },
+  {
+    id: "mobility",
+    label: "Mobility",
+    entries: [
+      group("Movement", [
+        ["move_speed", "Move Speed"],
+        ["sprint", "Sprint"],
+        ["stamina", "Stamina"],
+        ["jump_and_dash", "Jump/Dash/Slide"],
+      ]),
+      stat("teleport", "Teleport"),
+      stat("stealth", "Stealth"),
+    ],
+  },
+  {
+    id: "disruption",
+    label: "Disruption",
+    entries: [
+      stat("anti_heal", "Anti-Healing"),
+      stat("bullet_vuln", "Physical Vulnerability"),
+      stat("spirit_vuln", "Spirit Vulnerability"),
+      group("Reductions", [
+        ["bullet_damage_reduction", "Bullet Damage Reduction"],
+        ["fire_rate_reduction", "Fire Rate Reduction"],
+      ]),
+      stat("spirit_damage_reduction", "Spirit Damage Reduction"),
+      stat("mobility_reduction", "Slow"),
+      group("Status Effects", [
+        ["status_stun", "Stun"],
+        ["status_disarm", "Disarm"],
+        ["status_silence", "Silence"],
+        ["status_curse", "Curse"],
+        ["status_immobilize", "Immobilize"],
+      ]),
+    ],
+  },
+  {
+    id: "misc",
+    label: "Misc",
+    entries: [stat("active", "Active Items"), stat("imbue", "Imbue Items")],
+  },
 ];
 
-/** Classify an item into the 6 in-game All Items filter categories. */
-export function itemMatchesFilter(item: ShopItem, filter: AllItemsFilter): boolean {
-  const text = [
-    item.name,
-    item.body,
-    ...item.innate.map((s) => s.n),
-    ...item.effects.map((s) => s.n),
-  ]
-    .join(" ")
-    .toLowerCase();
+export const ALL_ITEM_FILTERS: Array<{ id: AllItemsFilter; label: string }> = SHOP_FILTER_CATEGORIES.map(
+  ({ id, label }) => ({ id, label }),
+);
 
-  if (filter === "physical") {
-    return (
-      item.slot === "weapon" ||
-      /weapon damage|fire rate|ammo|bullet|headshot|melee|crit/i.test(text)
-    );
-  }
-  if (filter === "spirit") {
-    return (
-      item.slot === "spirit" ||
-      /spirit power|spirit damage|cooldown|ability range|ability duration|charge/i.test(text)
-    );
-  }
-  if (filter === "defense") {
-    return (
-      item.slot === "vitality" ||
-      /health|regen|resist|shield|barrier|lifesteal|heal|armor|debuff/i.test(text)
-    );
-  }
-  if (filter === "mobility") {
-    return /move speed|sprint|stamina|dash|leap|teleport|warp|carpet|velocity|fleet|veil/i.test(text);
-  }
-  if (filter === "disruption") {
-    return /slow|stun|silence|disarm|curse|anti-heal|heal reduction|knockdown|shred|interrupt|decay|vortex|focus|hex/i.test(
-      text,
-    );
-  }
-  // misc
-  return /souls|flex|active|cooldown|range|duration|unstoppable|refresher|trophy|cultist|golden/i.test(text);
+export function categoryStats(category: ShopFilterCategory): ShopFilterStat[] {
+  return category.entries.flatMap((entry) => (entry.kind === "stat" ? [entry.stat] : entry.stats));
+}
+
+export const SHOP_FILTER_LABELS: Record<string, string> = Object.fromEntries(
+  SHOP_FILTER_CATEGORIES.flatMap((category) => categoryStats(category).map((s) => [s.id, s.label])),
+);
+
+/**
+ * An item matches the checked stat filters when it carries ANY of them
+ * (the game's OR mode). With nothing checked every item matches.
+ */
+export function itemMatchesShopFilters(itemId: number, selected: ReadonlySet<string>): boolean {
+  if (selected.size === 0) return true;
+  const tags = ITEM_SHOP_FILTERS[itemId];
+  if (!tags) return false;
+  return tags.some((tag) => selected.has(tag));
 }
 
 /**

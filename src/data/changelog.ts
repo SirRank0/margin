@@ -14,7 +14,7 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-20",
-    text: "The Build editor now works like Deadlock's in-game editor: drag categories to reorder them, drag their right edge to resize them, drag items within or between categories, remove items with the hover X, pick Imbue abilities from the star menu, edit item notes from the speech bubble, remove ability order steps with X, and filters on All Items dim items that don't match. Clicking a shop item adds it to the selected category, and items already in the build show an "Already in Build" banner.",
+    text: "The Build editor now works like Deadlock's in-game editor: drag categories to reorder them, drag their right edge to resize them, drag items within or between categories, remove items with the hover X, pick Imbue abilities from the star menu, edit item notes from the speech bubble, remove ability order steps with X, and filters on All Items dim items that don't match. Clicking a shop item adds it to the selected category, and items already in the build show an “Already in Build” banner.",
   },
   {
     date: "2026-12-20",
