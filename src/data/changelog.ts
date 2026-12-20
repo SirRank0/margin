@@ -14,6 +14,10 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-20",
+    text: "The Build editor now works like Deadlock's in-game editor: drag categories to reorder them, drag their right edge to resize them, drag items within or between categories, remove items with the hover X, pick Imbue abilities from the star menu, edit item notes from the speech bubble, remove ability order steps with X, and filters on All Items dim items that don't match. Clicking a shop item adds it to the selected category, and items already in the build show an "Already in Build" banner.",
+  },
+  {
+    date: "2026-12-20",
     text: "The Build editor now matches Deadlock's in-game shop and build screen (dark sidebar, six vertical tabs, catalog sheets, torn-paper tooltips, and an interactive 32-point ability order editor), and exported build codes now include a build ID so the game accepts them.",
     link: "https://github.com/SirRank0/margin/pull/35",
   },
