@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import {
   useEffect,
   useMemo,
@@ -59,18 +60,22 @@ import { HEROES } from "@/lib/deadlock/heroes";
 import { compressBuild, decompressBuild } from "@/lib/deadlock/zstd";
 import { compareHeroNames, heroSearchRank } from "@/lib/hero-order";
 import {
-  ALL_ITEM_FILTERS,
+  SHOP_FILTER_CATEGORIES,
+  SHOP_FILTER_LABELS,
+  categoryStats,
   DEFAULT_BUILD_TAGS,
   SHEET_GEOMETRY,
   SHOP_META,
   TIER_COSTS,
   cqw,
-  itemMatchesFilter,
+  itemMatchesShopFilters,
   popularItemsForHero,
   shopAsset,
   shopAssetVars,
   shopFontFaceCss,
   type AllItemsFilter,
+  type ShopFilterCategory,
+  type ShopFilterStat,
 } from "@/lib/deadlock/shop-assets";
 
 const STORAGE_KEY = "build-editor-draft";
@@ -79,6 +84,18 @@ const STORAGE_KEY = "build-editor-draft";
 const FULL_CATEGORY_WIDTH = 1100;
 const NEW_CATEGORY_WIDTH = 260;
 const MIN_CATEGORY_WIDTH = 110;
+
+/**
+ * Category boxes use a 1px border, 10px grid padding, 74px cards and 7px gaps, so a
+ * box that fits n item columns is 15 + 81n game units wide (1 ≈ 96, 2 ≈ 177, 3 ≈ 258…).
+ * Game builds store widths like 175.5 and 257.25, which line up with this.
+ */
+const CATEGORY_COLUMN_BASE = 15;
+
+function snapCategoryWidth(width: number): number {
+  const columns = Math.max(1, Math.round((width - CATEGORY_COLUMN_BASE) / CARD_PITCH));
+  return CATEGORY_COLUMN_BASE + columns * CARD_PITCH;
+}
 
 /** Card pitch in the Build canvas (74px card + 7px gap). */
 const CARD_PITCH = 81;
@@ -253,7 +270,7 @@ export function BuildEditor() {
   const [compactAll, setCompactAll] = useState(false);
   const [collapsedKeys, setCollapsedKeys] = useState<Set<number>>(() => new Set());
   const [query, setQuery] = useState("");
-  const [allFilter, setAllFilter] = useState<AllItemsFilter | null>(null);
+  const [allFilters, setAllFilters] = useState<ReadonlySet<string>>(() => new Set());
   const [view, setView] = useState<ViewId>("builds");
   const [selected, setSelected] = useState<Pick | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -635,7 +652,10 @@ export function BuildEditor() {
   }
 
   function resizeCategory(key: number, width: number) {
-    const clamped = Math.round(Math.max(MIN_CATEGORY_WIDTH, Math.min(FULL_CATEGORY_WIDTH, width)));
+    const clamped = Math.min(
+      FULL_CATEGORY_WIDTH,
+      Math.max(MIN_CATEGORY_WIDTH, snapCategoryWidth(width)),
+    );
     setCategories((current) =>
       current.map((c) =>
         c.key === key ? { ...c, width: clamped, height: boxHeight(c.mods.length, clamped) } : c,
@@ -1541,8 +1561,8 @@ export function BuildEditor() {
               ) : view === "all" ? (
                 <AllItemsView
                   items={shopItems}
-                  filter={allFilter}
-                  onFilterChange={setAllFilter}
+                  filters={allFilters}
+                  onFiltersChange={setAllFilters}
                   query={query}
                   onQueryChange={setQuery}
                   activeCategoryName={active?.name ?? "Early Game"}
@@ -1715,6 +1735,22 @@ function BuildCanvasView({
   onHideTip: () => void;
 }) {
   const canvasRef = useRef<HTMLDivElement | null>(null);
+  const [canvasInner, setCanvasInner] = useState(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const measure = () => {
+      const style = window.getComputedStyle(canvas);
+      setCanvasInner(
+        Math.max(0, canvas.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)),
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
   const dragRef = useRef<ItemDrag | CategoryDrag | null>(null);
   const [dragKind, setDragKind] = useState<"item" | "category" | null>(null);
   const [dropTargetKey, setDropTargetKey] = useState<number | null>(null);
@@ -1850,10 +1886,17 @@ function BuildCanvasView({
               data-collapsed={isCollapsed ? "true" : "false"}
               data-drop-target={dropTargetKey === category.key && dragKind === "category" ? "true" : "false"}
               data-menu-open={menuOpen ? "true" : "false"}
+              data-width-units={Math.round(clampedUnits * 100) / 100}
               style={
-                fullWidth
-                  ? { flexBasis: "100%", maxWidth: "100%" }
-                  : { flexBasis: `calc(${clampedUnits} / ${FULL_CATEGORY_WIDTH} * 100% - 6px)`, maxWidth: "100%" }
+                fullWidth || canvasInner <= 0
+                  ? { flexBasis: "100%", width: "100%", maxWidth: "100%" }
+                  : {
+                      // Exact game units → px, so imported widths keep their proportions and
+                      // neighbours wrap exactly when their widths (plus borders) exceed the row.
+                      flexBasis: `${(clampedUnits / FULL_CATEGORY_WIDTH) * canvasInner}px`,
+                      width: `${(clampedUnits / FULL_CATEGORY_WIDTH) * canvasInner}px`,
+                      maxWidth: "100%",
+                    }
               }
               onClick={() => onActivate(category.key)}
               onDragOver={(event) => {
@@ -2271,10 +2314,88 @@ function CatalogSheetView({
 }
 
 /* ── All Items View (Grid tab) ──────────────────────────────────────── */
+
+/** Dropdown of stat checkboxes under one of the six filter categories. */
+function ShopFilterMenu({
+  category,
+  anchor,
+  selected,
+  onToggle,
+  onClose,
+}: {
+  category: ShopFilterCategory;
+  anchor: HTMLElement;
+  selected: ReadonlySet<string>;
+  onToggle: (id: string) => void;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+
+  useEffect(() => {
+    const rect = anchor.getBoundingClientRect();
+    const width = ref.current?.offsetWidth ?? 220;
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+    setPos({ left, top: rect.bottom + 4 });
+  }, [anchor, category]);
+
+  useEffect(() => {
+    function onDoc(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (ref.current?.contains(target) || anchor.contains(target)) return;
+      if (target instanceof Element && target.closest(".dl-filter-btn")) return;
+      onClose();
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("pointerdown", onDoc);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onClose);
+    return () => {
+      document.removeEventListener("pointerdown", onDoc);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onClose);
+    };
+  }, [anchor, onClose]);
+
+  const row = (s: ShopFilterStat, nested: boolean) => (
+    <label key={s.id} className={`dl-filter-option${nested ? " is-nested" : ""}`}>
+      <input type="checkbox" checked={selected.has(s.id)} onChange={() => onToggle(s.id)} />
+      <span>{s.label}</span>
+    </label>
+  );
+
+  return createPortal(
+    <div
+      ref={ref}
+      className="dl-filter-menu"
+      role="group"
+      aria-label={`${category.label} filters`}
+      data-filter-menu={category.id}
+      style={pos ? { left: pos.left, top: pos.top } : { left: -9999, top: -9999 }}
+    >
+      <div className="dl-filter-menu-title">{category.label}</div>
+      {category.entries.map((entry) =>
+        entry.kind === "stat" ? (
+          row(entry.stat, false)
+        ) : (
+          <div key={entry.label} className="dl-filter-group">
+            <div className="dl-filter-group-label">{entry.label}</div>
+            {entry.stats.map((s) => row(s, true))}
+          </div>
+        ),
+      )}
+    </div>,
+    document.body,
+  );
+}
+
 function AllItemsView({
   items,
-  filter,
-  onFilterChange,
+  filters,
+  onFiltersChange,
   query,
   onQueryChange,
   activeCategoryName,
@@ -2287,8 +2408,8 @@ function AllItemsView({
   onHideTip,
 }: {
   items: readonly ShopItem[];
-  filter: AllItemsFilter | null;
-  onFilterChange: (f: AllItemsFilter | null) => void;
+  filters: ReadonlySet<string>;
+  onFiltersChange: (f: ReadonlySet<string>) => void;
   query: string;
   onQueryChange: (q: string) => void;
   activeCategoryName: string;
@@ -2301,32 +2422,51 @@ function AllItemsView({
   onHideTip: () => void;
 }) {
   const trimmed = query.trim();
+  const [openMenu, setOpenMenu] = useState<{ id: AllItemsFilter; anchor: HTMLElement } | null>(null);
+  const closeMenu = useMemo(() => () => setOpenMenu(null), []);
   // In-game, filters and search dim non-matching items in place instead of hiding them.
   const filtered = useMemo(
     () => items.slice().sort((a, b) => a.tier - b.tier || a.cost - b.cost || compareHeroNames(a.name, b.name)),
     [items],
   );
   function matches(item: ShopItem) {
-    if (filter && !itemMatchesFilter(item, filter)) return false;
+    if (!itemMatchesShopFilters(item.id, filters)) return false;
     if (trimmed && heroSearchRank(item.name, trimmed, item.id) === null) return false;
     return true;
   }
+  function toggleStat(id: string) {
+    const next = new Set(filters);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    onFiltersChange(next);
+  }
+  const matchCount = filtered.filter(matches).length;
+  const filtering = filters.size > 0 || trimmed.length > 0;
+  const openCategory = openMenu ? SHOP_FILTER_CATEGORIES.find((c) => c.id === openMenu.id) : undefined;
 
   return (
     <div className="dl-all-sheet">
       <div className="dl-all-bar">
         <div className="flex flex-wrap items-center gap-1.5">
-          {ALL_ITEM_FILTERS.map((f) => {
-            const pressed = filter === f.id;
+          {SHOP_FILTER_CATEGORIES.map((f) => {
+            const count = categoryStats(f).filter((s) => filters.has(s.id)).length;
+            const open = openMenu?.id === f.id;
             return (
               <button
                 key={f.id}
                 type="button"
-                aria-pressed={pressed}
-                onClick={() => onFilterChange(pressed ? null : f.id)}
-                className="dl-filter-btn"
+                aria-pressed={count > 0}
+                aria-expanded={open}
+                aria-haspopup="true"
+                data-filter-category={f.id}
+                onClick={(event) =>
+                  setOpenMenu(open ? null : { id: f.id, anchor: event.currentTarget })
+                }
+                className={"dl-filter-btn" + (open ? " is-open" : "")}
               >
                 {f.label}
+                {count > 0 ? <span className="dl-filter-count">{count}</span> : null}
+                <ChevronDown className="dl-filter-caret" aria-hidden="true" />
               </button>
             );
           })}
@@ -2348,6 +2488,40 @@ function AllItemsView({
         </div>
       </div>
 
+      {openMenu && openCategory ? (
+        <ShopFilterMenu
+          category={openCategory}
+          anchor={openMenu.anchor}
+          selected={filters}
+          onToggle={toggleStat}
+          onClose={closeMenu}
+        />
+      ) : null}
+
+      {filters.size > 0 ? (
+        <div className="dl-filter-active" data-active-filters="true">
+          <span className="dl-filter-active-label">Active Filters:</span>
+          {[...filters].map((id) => (
+            <button
+              key={id}
+              type="button"
+              className="dl-filter-chip"
+              onClick={() => toggleStat(id)}
+              title="Remove this filter"
+            >
+              {SHOP_FILTER_LABELS[id] ?? id}
+              <X className="size-3" aria-hidden="true" />
+            </button>
+          ))}
+          <span className="dl-filter-active-count">
+            {matchCount} of {filtered.length} items match
+          </span>
+          <button type="button" className="dl-filter-clear" onClick={() => onFiltersChange(new Set())}>
+            Clear
+          </button>
+        </div>
+      ) : null}
+
       <div className="dl-all-body">
         <div className="dl-all-header">
           <div className="dl-col-banner dl-col-banner-weapon">
@@ -2365,14 +2539,15 @@ function AllItemsView({
         </div>
 
         <div className="px-3 py-1.5 text-[11px] font-semibold text-[#1c1a14] bg-black/10">
-          Adding items to <span className="underline">{activeCategoryName}</span> · Click an item to add it
+          Adding items to <span className="underline">{activeCategoryName}</span> · Left-click to add, right-click to
+          remove
         </div>
 
         {TIER_LIST.map((tier) => {
           const tierItems = filtered.filter((item) => item.tier === tier);
           if (tierItems.length === 0) return null;
           return (
-            <section key={tier} className="dl-all-tier">
+            <section key={tier} className="dl-all-tier" data-filtering={filtering ? "true" : "false"}>
               <h3 className="dl-all-price">{TIER_COSTS[tier]}</h3>
               <div className="dl-all-cols">
                 {SHOP_SLOTS_ORDER.map((slot) => {
