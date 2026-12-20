@@ -2259,7 +2259,7 @@ export const shopItems: ShopItem[] = [
       }
     ],
     "from": [],
-    "cooldown": "2.5s"
+    "cooldown": "3s"
   },
   {
     "id": 3269957497,
@@ -4587,7 +4587,7 @@ export const shopItems: ShopItem[] = [
     "active": false,
     "cast": "passive",
     "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/brawl/electric_slippers.webp",
-    "body": "When sliding, evade bullets, gain fire rate and deal damage to enemies around you. <span class=\"diminish\"><br><br>Cooldown is per target.</span>",
+    "body": "Allow <span class=\"highlight\">sliding up hills</span>. When sliding, <span class=\"highlight\">evade bullets</span>, gain <span class=\"highlight\">fire rate</span> and <span class=\"highlight\">deal spirit damage to enemies around you</span>. <span class=\"diminish\"><br><br>Cooldown is per target.</span>",
     "innate": [
       {
         "n": "Stamina",
@@ -4706,7 +4706,7 @@ export const shopItems: ShopItem[] = [
     "active": false,
     "cast": "passive",
     "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/brawl/icarus_wings.webp",
-    "body": "When Airborne, You deal more damage and take reduced damage. Allows <span class=\"highlight\">unlimited</span> Air Dash and Jumping.",
+    "body": "When Airborne, you deal more damage. Allows <span class=\"highlight\">unlimited</span> Air Dash and Jumping.",
     "innate": [
       {
         "n": "Stamina Recovery",
@@ -4731,10 +4731,6 @@ export const shopItems: ShopItem[] = [
       {
         "n": "In Air Damage",
         "v": "+40%"
-      },
-      {
-        "n": "In Air Damage Received",
-        "v": "-40%"
       }
     ],
     "from": []
@@ -4748,7 +4744,7 @@ export const shopItems: ShopItem[] = [
     "active": false,
     "cast": "passive",
     "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/brawl/shadow_strike.webp",
-    "body": "Go <span class=\"highlight\">Invisible</span> on <span class=\"highlight\">Stamina use</span> with no detection range. Doing a <span class=\"highlight\">melee attack</span> while invisible will cause you to <span class=\"highlight\">steal bullet and spirit resistance</span> from them and deal <span class=\"highlight\">damage over time</span>.",
+    "body": "Go <span class=\"highlight\">invisible</span> on <span class=\"highlight\">Stamina use</span> with no detection range. <br><br>Your next <span class=\"highlight\">melee attack</span> will cause you to <span class=\"highlight\">steal bullet and spirit resistance</span> and deal <span class=\"highlight\">damage over time</span>.",
     "innate": [
       {
         "n": "Stamina",
