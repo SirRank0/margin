@@ -219,6 +219,201 @@ export const shopItems: ShopItem[] = [
     "cooldown": "6s"
   },
   {
+    "id": 382309054,
+    "name": "upgrade_christmas_cracker",
+    "cost": 800,
+    "tier": 1,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_cracker.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Spirit Damage",
+        "v": "+125",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Fire Rate",
+        "v": "+25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Buff Duration",
+        "v": "4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "12s"
+  },
+  {
+    "id": 3600916897,
+    "name": "upgrade_hand_warmers",
+    "cost": 800,
+    "tier": 1,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/hand_warmers.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "25",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 547493558,
+    "name": "upgrade_icicle_rounds",
+    "cost": 800,
+    "tier": 1,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/icicle_rounds.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Velocity",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Weapon Damage",
+        "v": "+12%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Spirit Damage",
+        "v": "+75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "2s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "5s"
+  },
+  {
+    "id": 1761002877,
+    "name": "upgrade_lump_of_coal",
+    "cost": 800,
+    "tier": 1,
+    "slot": "weapon",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/lump_of_coal.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Max Ammo",
+        "v": "+20%"
+      },
+      {
+        "n": "Weapon Damage",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "0.6",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "-10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Debuff Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "18s"
+  },
+  {
+    "id": 1941450526,
+    "name": "upgrade_stocking_stuffer",
+    "cost": 800,
+    "tier": 1,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/stocking_stuffer.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Max Ammo",
+        "v": "+40%"
+      },
+      {
+        "n": "Bonus Health",
+        "v": "+100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "100"
+      },
+      {
+        "n": "Stat",
+        "v": "3"
+      },
+      {
+        "n": "Stat",
+        "v": "10"
+      }
+    ],
+    "from": []
+  },
+  {
     "id": 381961617,
     "name": "Active Reload",
     "cost": 1600,
@@ -752,6 +947,308 @@ export const shopItems: ShopItem[] = [
     "from": [
       1548066885
     ]
+  },
+  {
+    "id": 3218191344,
+    "name": "upgrade_boxing_day",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/boxing_day.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Melee Resist",
+        "v": "+30%"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/hud/icons/icon_soul.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 3091091464,
+    "name": "upgrade_gift_of_the_magi",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gift_of_the_magi.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Fire Rate",
+        "v": "+10%"
+      },
+      {
+        "n": "Weapon Damage",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Max Ammo",
+        "v": "+10%"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "120",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 2579383466,
+    "name": "upgrade_sleigh_bell",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/sleigh_bell.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Velocity",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Weapon Fall-off Range",
+        "v": "+5%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Mark Duration",
+        "v": "8s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "3"
+      },
+      {
+        "n": "Stat",
+        "v": "8",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "8s"
+  },
+  {
+    "id": 2868007498,
+    "name": "upgrade_snow_shovel",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_shovel.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Melee Damage",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Melee Resist",
+        "v": "+25%"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "70",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Dash Distance",
+        "v": "-20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "14m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "2.5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 1621939436,
+    "name": "upgrade_snowblind",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snowblind.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Spirit Damage",
+        "v": "+100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Dash Distance",
+        "v": "-30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Immunity Duration",
+        "v": "14s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 3083953864,
+    "name": "upgrade_yule_log",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "weapon",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/yule_log.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Weapon Damage",
+        "v": "+15%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Fire Rate",
+        "v": "+25%"
+      },
+      {
+        "n": "Bullet Lifesteal",
+        "v": "+40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Slow Resist",
+        "v": "+40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "18s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "30s"
   },
   {
     "id": 1770441818,
@@ -1670,6 +2167,270 @@ export const shopItems: ShopItem[] = [
     "from": []
   },
   {
+    "id": 323884032,
+    "name": "upgrade_naughty_list",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/naughty_list.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+150",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "80",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "600",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/hud/icons/icon_soul.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "180",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "40m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 1248317188,
+    "name": "upgrade_new_years_countdown",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/new_years_countdown.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+175",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Weapon Damage",
+        "v": "+18%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Bullet Velocity",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Stun Duration",
+        "v": "1.5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "1s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Max Frequency",
+        "v": "1s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      },
+      {
+        "n": "Explosion Radius",
+        "v": "12m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 4163013390,
+    "name": "upgrade_nutcracker",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/nutcracker.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "from": [],
+    "imbue": "Imbues an ability"
+  },
+  {
+    "id": 4279740251,
+    "name": "upgrade_scrooges_ledger",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/scrooges_ledger.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Max Ammo",
+        "v": "+50%"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+11%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/hud/icons/icon_soul.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "-10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "240",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Buildup Per Shot",
+        "v": "3%"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 471745408,
+    "name": "upgrade_secret_santa",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/secret_santa.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 1395618134,
+    "name": "upgrade_two_turtle_doves",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/two_turtle_doves.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Weapon Fall-off Range",
+        "v": "+5%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Max Ammo",
+        "v": "+25%"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "2s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "46"
+      },
+      {
+        "n": "Stat",
+        "v": "-40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2"
+      }
+    ],
+    "from": []
+  },
+  {
     "id": 3791587546,
     "name": "Weighted Shots",
     "cost": 3200,
@@ -2212,6 +2973,257 @@ export const shopItems: ShopItem[] = [
     ]
   },
   {
+    "id": 2096857420,
+    "name": "upgrade_candy_cane_hook",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "weapon",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/candy_cane_hook.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Weapon Damage",
+        "v": "+15%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+8%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Cast Range",
+        "v": "45m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "20s"
+  },
+  {
+    "id": 3387869212,
+    "name": "upgrade_deep_freeze_rounds",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "weapon",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/deep_freeze_rounds.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Weapon Damage",
+        "v": "+25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Fire Rate",
+        "v": "+15%"
+      },
+      {
+        "n": "Debuff Resist",
+        "v": "+7%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Freeze Duration",
+        "v": "1s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Immunity Duration",
+        "v": "14s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Buildup Per Shot",
+        "v": "1.82%"
+      },
+      {
+        "n": "Stat",
+        "v": "25"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 3842681306,
+    "name": "upgrade_ghost_of_christmas_yet_to_come",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "weapon",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_yet_to_come.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Sprint Speed",
+        "v": "+4m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Bonus Health",
+        "v": "+200",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Bullet Resist",
+        "v": "-20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "120",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "35m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "120s"
+  },
+  {
+    "id": 1941842657,
+    "name": "upgrade_popgun",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "weapon",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/popgun.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Resist",
+        "v": "+14%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+1m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Gravity Scale",
+        "v": "-25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "250",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "13m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Air Control",
+        "v": "+100%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Air Acceleration",
+        "v": "+100%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "4s"
+  },
+  {
+    "id": 40510815,
+    "name": "upgrade_to_all_a_good_night",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "weapon",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/to_all_a_good_night.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Fire Rate",
+        "v": "+60%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+5m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "30m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "7s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Sleep Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "75s"
+  },
+  {
     "id": 3568217437,
     "name": "Haunting Shot",
     "cost": 9999,
@@ -2564,6 +3576,167 @@ export const shopItems: ShopItem[] = [
       }
     ],
     "effects": [],
+    "from": []
+  },
+  {
+    "id": 1868703531,
+    "name": "upgrade_charity_kettle",
+    "cost": 800,
+    "tier": 1,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/charity_kettle.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+125",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "15"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "500"
+      },
+      {
+        "n": "Stat",
+        "v": "100"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 2238059955,
+    "name": "upgrade_gingerbread_man",
+    "cost": 800,
+    "tier": 1,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gingerbread_man.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Debuff Resist",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Move Speed",
+        "v": "+3m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stamina Recovery",
+        "v": "+50%"
+      },
+      {
+        "n": "Move Speed Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 2102154635,
+    "name": "upgrade_no_peeking",
+    "cost": 800,
+    "tier": 1,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/no_peeking.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Sprint Speed",
+        "v": "+2m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Out of Combat Regen",
+        "v": "+4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "120",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "100s"
+  },
+  {
+    "id": 2278225876,
+    "name": "upgrade_snow_boots",
+    "cost": 800,
+    "tier": 1,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_boots.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Debuff Resist",
+        "v": "+15%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Slow Resist",
+        "v": "+60%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "70",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
     "from": []
   },
   {
@@ -3088,6 +4261,221 @@ export const shopItems: ShopItem[] = [
     "from": [
       3399065363
     ]
+  },
+  {
+    "id": 2350313356,
+    "name": "upgrade_christmas_morning",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_morning.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Sprint Speed",
+        "v": "+4m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Heal Amount",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg",
+        "sc": {
+          "v": 0.75,
+          "t": "boon"
+        }
+      },
+      {
+        "n": "Stat",
+        "v": "30"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+3m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Move Speed Duration",
+        "v": "4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 2414127321,
+    "name": "upgrade_dash_away_all",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/dash_away_all.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "25",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "15m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "35s"
+  },
+  {
+    "id": 2970038317,
+    "name": "upgrade_gift_exchange",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "vitality",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/gift_exchange.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Barrier",
+        "v": "400",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_alt.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+3m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Barrier Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Move Speed Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "25m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "30s"
+  },
+  {
+    "id": 3850116880,
+    "name": "upgrade_return_to_sender",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/return_to_sender.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+175",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "80",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "1.75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 4278293532,
+    "name": "upgrade_spiked_eggnog",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/spiked_eggnog.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+150",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Bullet Resist",
+        "v": "+35%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+35%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+35",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+2m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "-60",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "0.75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "20s"
   },
   {
     "id": 805079544,
@@ -3649,6 +5037,300 @@ export const shopItems: ShopItem[] = [
     "from": [
       4139877411
     ]
+  },
+  {
+    "id": 3254119279,
+    "name": "upgrade_christmas_miracle",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_miracle.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Death Immunity Duration",
+        "v": "2s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "90s"
+  },
+  {
+    "id": 463867210,
+    "name": "upgrade_home_for_christmas",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/home_for_christmas.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Zipline Speed",
+        "v": "+30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+8%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+8%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Debuff Resist",
+        "v": "+8%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Channel Duration",
+        "v": "4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png"
+      }
+    ],
+    "from": [],
+    "cooldown": "50s"
+  },
+  {
+    "id": 743563447,
+    "name": "upgrade_jolly_old_elf",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/jolly_old_elf.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+300",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+7",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "6",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "25m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "6s"
+  },
+  {
+    "id": 732324797,
+    "name": "upgrade_santas_sleigh",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_sleigh.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+150",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Cast Range",
+        "v": "140m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      },
+      {
+        "n": "Barrier",
+        "v": "500",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_alt.svg"
+      },
+      {
+        "n": "Barrier Duration",
+        "v": "15s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "75s"
+  },
+  {
+    "id": 2397995982,
+    "name": "upgrade_snow_angel",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_angel.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Respawn Time",
+        "v": "-15%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+18%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Health Regen",
+        "v": "+100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "30m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "16s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 350509971,
+    "name": "upgrade_static_sweater",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/static_sweater.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+175",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+14",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Spirit Damage",
+        "v": "200",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Disarm Duration",
+        "v": "2.5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Damage Threshold",
+        "v": "350",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_bullet_color.svg"
+      },
+      {
+        "n": "Time Frame",
+        "v": "2.5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "12s"
+  },
+  {
+    "id": 1162400897,
+    "name": "upgrade_warm_mittens",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/warm_mittens.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Heavy Melee Distance",
+        "v": "+40%"
+      },
+      {
+        "n": "Melee Damage",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "+20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Barrier",
+        "v": "400",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_alt.svg",
+        "sc": {
+          "v": 4,
+          "t": "boon"
+        }
+      },
+      {
+        "n": "Fire Rate",
+        "v": "+20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Buff Duration",
+        "v": "12s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      }
+    ],
+    "from": []
   },
   {
     "id": 865958998,
@@ -4410,6 +6092,309 @@ export const shopItems: ShopItem[] = [
     "cooldown": "60s"
   },
   {
+    "id": 4134140617,
+    "name": "upgrade_christmas_truce",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_truce.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Debuff Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Duration",
+        "v": "5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "150s"
+  },
+  {
+    "id": 1084122747,
+    "name": "upgrade_eight_maids_a_milking",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/eight_maids_a_milking.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bullet Lifesteal",
+        "v": "+30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Spirit Lifesteal",
+        "v": "+30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "60",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_alt.svg"
+      },
+      {
+        "n": "Barrier Duration",
+        "v": "180s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 4100490041,
+    "name": "upgrade_ghost_of_christmas_past",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_past.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+200",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "60s"
+  },
+  {
+    "id": 380694629,
+    "name": "upgrade_long_winters_nap",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/long_winters_nap.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+450",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage Reduction",
+        "v": "65%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "12",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "60s"
+  },
+  {
+    "id": 1234648014,
+    "name": "upgrade_mistletoe",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/mistletoe.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+250",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      },
+      {
+        "n": "Health Regen",
+        "v": "+8",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "13s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "1.5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "85s"
+  },
+  {
+    "id": 2606535388,
+    "name": "upgrade_santas_suit",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_suit.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+375",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "4",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "80",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Gravity Scale",
+        "v": "+80%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "25s"
+  },
+  {
+    "id": 4064595550,
+    "name": "upgrade_ugly_sweater",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "vitality",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ugly_sweater.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+500",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Bullet Resist",
+        "v": "65%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "65%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "15m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "2mm/s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "2.4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "70s"
+  },
+  {
     "id": 1055679805,
     "name": "Vampiric Burst",
     "cost": 6400,
@@ -5026,6 +7011,255 @@ export const shopItems: ShopItem[] = [
     "cooldown": "8s"
   },
   {
+    "id": 3071536463,
+    "name": "upgrade_jack_in_the_box",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/jack_in_the_box.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Power",
+        "v": "+10"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage",
+        "v": "120",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg",
+        "sc": {
+          "v": 0.9,
+          "t": "spirit"
+        }
+      },
+      {
+        "n": "Stat",
+        "v": "1",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Reveal Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "-15%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "7.5m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Arm Time",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "0.75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "80s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "15m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "15s"
+  },
+  {
+    "id": 3165371247,
+    "name": "upgrade_peppermint",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/peppermint.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Stamina",
+        "v": "+1"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "1"
+      }
+    ],
+    "from": [],
+    "cooldown": "8s"
+  },
+  {
+    "id": 2506409938,
+    "name": "upgrade_snow_day",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/snow_day.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Ability Duration",
+        "v": "+9%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "-15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "70",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Freeze Duration",
+        "v": "7s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "120s"
+  },
+  {
+    "id": 1883017096,
+    "name": "upgrade_sugar_cookie",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/sugar_cookie.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Health Regen",
+        "v": "+30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Spirit Power",
+        "v": "+30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stamina Recovery",
+        "v": "+250%"
+      },
+      {
+        "n": "Duration",
+        "v": "8s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Spirit Power",
+        "v": "-30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Crash Duration",
+        "v": "7s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "22s"
+  },
+  {
+    "id": 4022609210,
+    "name": "upgrade_white_elephant_gift",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/white_elephant.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Spirit Power",
+        "v": "+2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "12s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "20s"
+  },
+  {
+    "id": 2581589262,
+    "name": "upgrade_wind_up_toy",
+    "cost": 800,
+    "tier": 1,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/wind_up_toy.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Sprint Speed",
+        "v": "+2m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Bonus Health",
+        "v": "+75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Spirit Power",
+        "v": "+20",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Ability Range",
+        "v": "+25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Ability Duration",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
     "id": 1150006784,
     "name": "Arcane Surge",
     "cost": 1600,
@@ -5451,6 +7685,253 @@ export const shopItems: ShopItem[] = [
       }
     ],
     "from": []
+  },
+  {
+    "id": 3339604099,
+    "name": "upgrade_advent_calendar",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/advent_calendar.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Resist",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Ability Duration",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "35",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "4s",
+    "imbue": "Imbues an ability"
+  },
+  {
+    "id": 528063619,
+    "name": "upgrade_icicle_drop",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/icicle_drop.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Power",
+        "v": "+10"
+      },
+      {
+        "n": "Bonus Health",
+        "v": "+100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage",
+        "v": "175",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "6m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "3m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "10",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "40m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "13s"
+  },
+  {
+    "id": 4236831017,
+    "name": "upgrade_santas_workshop",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/santas_workshop.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Item Cooldown Reduction",
+        "v": "+25%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "20",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 1708849286,
+    "name": "upgrade_six_geese_a_laying",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/six_geese_a_laying.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Damage Penalty",
+        "v": "-12%"
+      },
+      {
+        "n": "Sprint Speed",
+        "v": "+1m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Out of Combat Regen",
+        "v": "+1",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/hud/icons/icon_soul.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 3644184391,
+    "name": "upgrade_six_geese_a_laying_hatched",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/six_geese_a_laying.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Sprint Speed",
+        "v": "+1m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Out of Combat Regen",
+        "v": "+1",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "effects": [],
+    "from": []
+  },
+  {
+    "id": 401807582,
+    "name": "upgrade_wish_you_were_here",
+    "cost": 1600,
+    "tier": 2,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/wish_you_were_here.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Out of Combat Regen",
+        "v": "+5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+1m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-35%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Fire Rate",
+        "v": "-35%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/fire_rate.svg"
+      },
+      {
+        "n": "Min Range",
+        "v": "18m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "4s"
   },
   {
     "id": 3144988365,
@@ -5962,6 +8443,273 @@ export const shopItems: ShopItem[] = [
     ],
     "from": [],
     "cooldown": "1.4s"
+  },
+  {
+    "id": 1897522810,
+    "name": "upgrade_christmas_snare",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/christmas_snare.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Ability Range",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage",
+        "v": "150",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "7m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "3.5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Gravity Scale",
+        "v": "+50%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "30s"
+  },
+  {
+    "id": 984486224,
+    "name": "upgrade_north_wind",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/north_wind.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Ability Duration",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Bonus Health",
+        "v": "+175",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "60",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "12s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "30m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "25s"
+  },
+  {
+    "id": 71008798,
+    "name": "upgrade_not_a_snowman",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/not_a_snowman.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Debuff Resist",
+        "v": "+15%"
+      },
+      {
+        "n": "Ability Cooldown Reduction",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "8",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "2",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/melee.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "15s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Buff Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "50s"
+  },
+  {
+    "id": 2731697713,
+    "name": "upgrade_rolling_snowball",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/rolling_snowball.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Resist",
+        "v": "+10%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Max Damage",
+        "v": "300",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg",
+        "sc": {
+          "v": 0.6,
+          "t": "spirit"
+        }
+      },
+      {
+        "n": "Stat",
+        "v": "1.75",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Dash Distance",
+        "v": "-30%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Slow Duration",
+        "v": "4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "17.5m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "100m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "13s"
+  },
+  {
+    "id": 143512191,
+    "name": "upgrade_stroke_of_midnight",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/stroke_of_midnight.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Ability Range",
+        "v": "+6%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "5"
+      },
+      {
+        "n": "Stat",
+        "v": "25",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 155791679,
+    "name": "upgrade_white_elephant",
+    "cost": 3200,
+    "tier": 3,
+    "slot": "spirit",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/white_elephant.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "35",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "20m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "80s"
   },
   {
     "id": 3812615317,
@@ -6599,6 +9347,279 @@ export const shopItems: ShopItem[] = [
     "from": [
       3261353684
     ]
+  },
+  {
+    "id": 2547577593,
+    "name": "upgrade_ghost_of_christmas_present",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/ghost_of_christmas_present.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Bonus Health",
+        "v": "+200",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/health.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "1.5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png"
+      }
+    ],
+    "from": [],
+    "cooldown": "22s",
+    "imbue": "Imbues a non-ultimate ability"
+  },
+  {
+    "id": 4054195768,
+    "name": "upgrade_krampusnacht",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/krampusnacht.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Debuff Resist",
+        "v": "+8%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Fear Duration",
+        "v": "1.4s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Bullet Resist",
+        "v": "-20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_bullet_color.svg"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "-20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "50",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Radius",
+        "v": "11m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Resist Reduction Duration",
+        "v": "7s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "45s"
+  },
+  {
+    "id": 2873104323,
+    "name": "upgrade_letter_to_santa",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/letter_to_santa.webp",
+    "body": "",
+    "innate": [],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "360",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": []
+  },
+  {
+    "id": 829663967,
+    "name": "upgrade_second_helpings",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": false,
+    "cast": "passive",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/second_helpings.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Outgoing Healing",
+        "v": "+25%"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Stat",
+        "v": "60",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "15",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "3",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "20",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "45s"
+  },
+  {
+    "id": 2090559952,
+    "name": "upgrade_shake_the_globe",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": true,
+    "cast": "active",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/shake_the_globe.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Ability Range",
+        "v": "+20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Debuff Resist",
+        "v": "+20%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage",
+        "v": "200",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "-40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Dash Distance",
+        "v": "-40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_slow.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "1.5",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "3s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "30",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/heal.svg"
+      },
+      {
+        "n": "Move Speed",
+        "v": "+40%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "40",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Buff Duration",
+        "v": "5s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "95s"
+  },
+  {
+    "id": 3923763717,
+    "name": "upgrade_star_of_wonder",
+    "cost": 6400,
+    "tier": 4,
+    "slot": "spirit",
+    "active": true,
+    "cast": "press",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/star_of_wonder.webp",
+    "body": "",
+    "innate": [
+      {
+        "n": "Spirit Power",
+        "v": "+15"
+      },
+      {
+        "n": "Spirit Resist",
+        "v": "+12%",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/armor_spirit_color.svg"
+      }
+    ],
+    "effects": [
+      {
+        "n": "Damage Per Second",
+        "v": "100",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/damage_magic_color.svg",
+        "sc": {
+          "v": 0.25,
+          "t": "spirit"
+        }
+      },
+      {
+        "n": "Radius",
+        "v": "6m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg"
+      },
+      {
+        "n": "Stat",
+        "v": "8m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/move_speed.svg"
+      },
+      {
+        "n": "Duration",
+        "v": "10s",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg"
+      },
+      {
+        "n": "Cast Range",
+        "v": "30m",
+        "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg"
+      }
+    ],
+    "from": [],
+    "cooldown": "22s"
   },
   {
     "id": 1152158042,
